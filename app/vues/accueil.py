@@ -1,78 +1,81 @@
 import streamlit as st
 
+import dessins as S
 import donnees_app as D
 import theme as T
 
-T.hero("Machine Learning causal · projet de groupe",
-       "Former, puis cibler.",
-       "Corréler n'est pas causer. Ce projet mesure l'effet réel de deux actions, une formation pour l'emploi "
-       "et un e-mail promotionnel, puis transforme cet effet en décision chiffrée.",
-       ["Inférence causale", "Score de propension", "AIPW doublement robuste", "Méta-apprenants",
-        "Uplift modeling", "Courbe de Qini"])
-
-# ----------------------------------------------------------------------------- chiffres clés calculés en direct
 nsw, obs = D.lalonde()
 hill = D.hillstrom()
 ref = D.ecart_welch(nsw.loc[nsw.treat == 1, "re78"], nsw.loc[nsw.treat == 0, "re78"])
 naif = D.ecart_welch(obs.loc[obs.treat == 1, "re78"], obs.loc[obs.treat == 0, "re78"])
-femmes = D.ecart_welch(hill.loc[hill.segment == "Womens E-Mail", "visit"],
-                       hill.loc[hill.segment == "No E-Mail", "visit"])
+femmes = D.ecart_welch(hill.loc[hill.segment == "Womens E-Mail", "visit"], hill.loc[hill.segment == "No E-Mail", "visit"])
 
-c1, c2, c3, c4 = st.columns(4)
-with c1:
-    T.kpi("Effet réel de la formation", T.fmt_dollars(ref["effet"], True),
-          "essai randomisé, revenus 1978", "good")
-with c2:
-    T.kpi("Ce que dit la comparaison naïve", T.fmt_dollars(naif["effet"], True),
-          "bénéficiaires vs population générale", "bad")
-with c3:
-    T.kpi("Effet de l'e-mail « Femmes »", f"{femmes['effet'] * 100:+.1f} pts".replace(".", ","),
-          "sur le taux de visite du site", "indigo")
-with c4:
-    T.kpi("Observations analysées", f"{len(obs) + len(hill):,}".replace(",", " "),
-          "16 177 personnes + 64 000 clients")
+# ----------------------------------------------------------------------------- titre souligné au stylo rouge
+st.markdown(f"""
+<div class="titre-page" style="margin-bottom:.6rem">
+  <div class="partie">Projet de Machine Learning causal</div>
+  <h1 style="font-size:clamp(2.8rem,7vw,5.2rem);position:relative;display:inline-block">Former, puis cibler.
+    <svg viewBox="0 0 600 30" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-14px;width:100%;height:22px;overflow:visible">
+      <path d="M4,18 C120,6 260,26 380,12 S560,10 596,16" fill="none" stroke="{T.ROUGE}" stroke-width="5" stroke-linecap="round"
+        pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:souligne 1.1s .3s ease-out forwards"/>
+    </svg></h1>
+  <style>@keyframes souligne{{to{{stroke-dashoffset:0}}}}</style>
+  <p style="margin-top:1.4rem">Une formation pour l'emploi a-t-elle vraiment augmenté les revenus ? À qui envoyer un e-mail
+  promotionnel pour qu'il rapporte ? Deux questions de cause à effet, sur de vraies données, où la réponse évidente est fausse.</p>
+</div>""", unsafe_allow_html=True)
 
-st.markdown("<br>", unsafe_allow_html=True)
-T.encadre("<b>Le cœur du projet en une phrase.</b> La comparaison naïve dit que la formation <i>fait perdre</i> "
-          f"{T.fmt_dollars(abs(naif['effet']))} de revenus ; l'essai randomisé montre qu'elle en fait gagner "
-          f"{T.fmt_dollars(ref['effet'])}. Toute la différence vient du <b>biais de sélection</b> : "
-          "les bénéficiaires étaient choisis parce qu'ils étaient en difficulté.", "info")
+# ----------------------------------------------------------------------------- l'animation du tirage au sort
+st.markdown("## Ce que montre un tirage au sort")
+st.markdown("En 1976, l'accès au programme NSW a été **tiré au sort** entre 445 candidats. Chaque point ci-dessous est l'une "
+            "de ces personnes, placée à la hauteur de son vrai revenu de 1978. Regardez ce qui se passe quand on compare "
+            "ensuite les bénéficiaires à la population générale.")
+S.anim_tirage(nsw.loc[nsw.treat == 1, "re78"].values, nsw.loc[nsw.treat == 0, "re78"].values,
+              obs.loc[obs.treat == 0, "re78"].values,
+              {"t": float(nsw.loc[nsw.treat == 1, "re78"].mean()), "c": float(nsw.loc[nsw.treat == 0, "re78"].mean()),
+               "p": float(obs.loc[obs.treat == 0, "re78"].mean())})
+st.caption("Revenus en dollars de 1982, plafonnés à 32 000 $ pour l'affichage. Les moyennes sont calculées sur toutes les données.")
 
-# ----------------------------------------------------------------------------- les deux parties
-st.markdown("## Deux questions, deux décisions")
-a, b = st.columns(2, gap="large")
-with a:
-    T.carte("Partie A · politique publique", "Le programme NSW a-t-il augmenté les revenus ?",
-            "Essai randomisé de 445 personnes et 15 992 témoins de l'enquête CPS. On montre pourquoi la comparaison "
-            "naïve se trompe de signe, puis comment le score de propension et l'AIPW retrouvent l'effet de l'essai.",
-            T.BLEU)
-    st.page_link("vues/partie_a.py", label="Explorer la partie A", icon=":material/arrow_forward:")
-with b:
-    T.carte("Partie B · marketing", "À qui envoyer l'e-mail promotionnel ?",
-            "A/B test à trois bras sur 64 000 clients. On estime l'effet de l'e-mail pour chaque profil (uplift), "
-            "on compare quatre méta-apprenants à une règle métier, puis on chiffre la meilleure politique d'envoi.",
-            T.VERT)
-    st.page_link("vues/partie_b.py", label="Explorer la partie B", icon=":material/arrow_forward:")
+T.chiffres([(T.fmt_dollars(ref["effet"], True), "de revenu grâce à la formation, mesuré par l'essai randomisé",
+             f"IC 95 % : {T.fmt_dollars(ref['bas'])} à {T.fmt_dollars(ref['haut'])}"),
+            (T.fmt_dollars(naif["effet"], True), "si l'on compare naïvement les bénéficiaires à la population",
+             "faux : c'est le biais de sélection"),
+            (f"{femmes['effet'] * 100:+.1f} points".replace(".", ","), "de visites sur le site grâce à l'e-mail « Femmes »",
+             "sur 64 000 clients tirés au sort")],
+           [T.STABILO_VERT, T.STABILO_ROSE, T.STABILO])
 
-# ----------------------------------------------------------------------------- démarche
-st.markdown("## La démarche")
-g, d = st.columns([1.1, 1], gap="large")
+# ----------------------------------------------------------------------------- les deux enquêtes
+st.markdown("## Deux enquêtes dans ce cahier")
+g, d = st.columns(2, gap="large")
 with g:
-    T.etapes([
-        ("Mesurer la vérité terrain.", "L'essai randomisé NSW donne l'effet réel de la formation."),
-        ("Tomber dans le piège.", "Comparer aux témoins de la population générale donne un effet très négatif."),
-        ("Identifier.", "Un graphe causal (DAG) dit sur quelles variables ajuster, et sous quelle hypothèse."),
-        ("Corriger.", "Score de propension, support commun, puis quatre estimateurs de l'effet sur les traités."),
-        ("Vérifier.", "Un test placebo sur un revenu passé, que la formation ne peut pas avoir changé."),
-        ("Cibler.", "Pour l'e-mail, estimer l'effet client par client et l'évaluer avec la courbe de Qini."),
-        ("Décider.", "Envoyer seulement si le gain attendu dépasse le coût : 0,60 $ × uplift > 0,02 $."),
-    ])
+    S.illus_tirage()
+    st.markdown("### Le programme NSW a-t-il augmenté les revenus ?")
+    st.markdown("Un essai randomisé donne la vraie réponse. On fait ensuite comme s'il n'existait pas, pour voir si le score "
+                "de propension et l'AIPW la retrouvent à partir de simples données d'enquête.")
+    st.page_link("vues/partie_a.py", label="Ouvrir la partie A", icon=":material/menu_book:")
 with d:
-    T.encadre("<b>Pourquoi c'est difficile.</b> On n'observe jamais le même client <i>avec et sans</i> e-mail : "
-              "l'effet individuel est invisible. Tout l'enjeu du ML causal est de l'estimer quand même, "
-              "et de vérifier ces estimations sur des données randomisées.", "warn")
-    T.encadre("<b>Codé à la main.</b> Aucune bibliothèque causale toute faite : chaque estimateur est écrit avec "
-              "numpy, pandas et scikit-learn, et validé par des tests sur données simulées où l'effet vrai est connu.",
-              "ok")
+    S.illus_courrier()
+    st.markdown("### À qui envoyer l'e-mail promotionnel ?")
+    st.markdown("Un A/B test à trois bras sur 64 000 clients. On estime l'effet de l'e-mail pour chaque profil, puis on "
+                "décide qui doit le recevoir pour que le gain dépasse le coût.")
+    st.page_link("vues/partie_b.py", label="Ouvrir la partie B", icon=":material/mail:")
+
+# ----------------------------------------------------------------------------- le fil de l'enquête
+st.markdown("## Le fil de l'enquête")
+g, d = st.columns([1.15, 1], gap="large")
+with g:
+    T.etapes([("Mesurer la vérité.", "L'essai randomisé donne l'effet réel de la formation."),
+              ("Tomber dans le piège.", "Comparer à la population générale donne un effet très négatif."),
+              ("Identifier.", "Un graphe causal dit sur quoi ajuster, et sous quelle hypothèse."),
+              ("Corriger.", "Score de propension, support commun, quatre estimateurs de l'effet."),
+              ("Vérifier.", "Un test placebo sur un revenu que la formation ne peut pas avoir changé."),
+              ("Cibler.", "Estimer l'effet de l'e-mail client par client, l'évaluer avec la courbe de Qini."),
+              ("Décider.", "Envoyer seulement si 0,60 $ × uplift dépasse le coût de 0,02 $.")])
+with d:
+    T.postit("Pourquoi c'est difficile",
+             "On ne voit jamais la même personne <i>avec et sans</i> formation, ni le même client <i>avec et sans</i> e-mail. "
+             "L'effet individuel est invisible : tout l'art est de l'estimer quand même, et de le vérifier.")
+    T.postit("Fait main",
+             "Aucune bibliothèque causale toute faite. Chaque estimateur est codé avec numpy, pandas et scikit-learn, et "
+             "testé sur des données simulées dont on connaît l'effet vrai.", bleu=True)
 
 T.pied()
