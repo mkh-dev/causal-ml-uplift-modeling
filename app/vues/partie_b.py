@@ -104,10 +104,12 @@ with onglets[2]:
     st.markdown("## Quatre modèles pour prédire l'uplift")
     up = D.uplifts_test()
     if up is None:
-        T.en_attente("En attente du notebook B1",
-                     "Dès que le membre 4 aura produit donnees/uplifts_test.csv, on verra ici l'uplift prédit par chaque "
-                     "modèle et leur accord.", ["s_learner", "t_learner", "x_learner", "dr_learner"])
+        T.en_attente("Section en cours de réalisation (membre 4)",
+                     "Elle affichera l'uplift prédit par chaque méta-apprenant et leur accord.",
+                     ["s_learner", "t_learner", "x_learner", "dr_learner"])
     else:
+        st.caption("Uplifts prédits sur l'échantillon test (30 % des clients des bras e-mail Femmes et aucun e-mail), "
+                   "lus dans donnees/uplifts_test.csv produit par le notebook B1.")
         g, d = st.columns([1.3, 1], gap="large")
         with g:
             fig = go.Figure()

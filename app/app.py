@@ -12,18 +12,17 @@ import theme  # noqa: E402  (après set_page_config)
 theme.appliquer_theme()
 
 pages = {
-    "": [st.Page("vues/accueil.py", title="Le cahier", icon=":material/auto_stories:", default=True)],
+    "": [st.Page("vues/accueil.py", title="Présentation du projet", icon=":material/auto_stories:", default=True)],
     "Partie A : former": [st.Page("vues/partie_a.py", title="Le piège du biais de sélection", icon=":material/school:")],
     "Partie B : cibler": [
         st.Page("vues/partie_b.py", title="L'A/B test e-mail", icon=":material/mail:"),
         st.Page("vues/ciblage.py", title="Qui doit recevoir l'e-mail ?", icon=":material/outgoing_mail:"),
     ],
-    "Réviser": [st.Page("vues/methodes.py", title="Les fiches de révision", icon=":material/style:")],
 }
 
 with st.sidebar:
-    st.markdown('<div class="etiquette"><div class="l1">Cahier d\'enquête causale</div>'
-                '<div class="l2">Projet de ML causal, groupe 5</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="etiquette"><div class="l1">Former, puis cibler</div>'
+                '<div class="l2">Projet de Machine Learning causal, groupe 5</div></div>', unsafe_allow_html=True)
 
 st.navigation(pages, position="sidebar").run()
 

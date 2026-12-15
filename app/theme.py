@@ -172,13 +172,13 @@ def etapes(items: list[tuple[str, str]]) -> None:
 def en_attente(titre: str, texte: str, fonctions: list[str]) -> None:
     fx = ", ".join(f"<code>{f}</code>" for f in fonctions)
     st.markdown(_d(f'<div class="attente"><div class="tete">{titre}</div><p>{texte}</p>'
-                   f'<p>Il manque encore dans <code>projet_causal.py</code> : {fx}.</p></div>'), unsafe_allow_html=True)
+                   f'<p>Fonctions concernées dans <code>projet_causal.py</code> : {fx}.</p></div>'), unsafe_allow_html=True)
 
 
 def pied() -> None:
-    st.markdown('<div class="pied">Cahier tenu par le groupe 5. Le code et les notebooks sont sur '
-                '<a href="https://github.com/mkh-dev/causal-ml-uplift-modeling" target="_blank">GitHub</a></div>',
-                unsafe_allow_html=True)
+    st.markdown('<div class="pied">Projet de Machine Learning causal, groupe 5. Code, tests et notebooks : '
+                '<a href="https://github.com/mkh-dev/causal-ml-uplift-modeling" target="_blank">'
+                'github.com/mkh-dev/causal-ml-uplift-modeling</a></div>', unsafe_allow_html=True)
 
 
 def fmt_dollars(x: float, signe: bool = False) -> str:

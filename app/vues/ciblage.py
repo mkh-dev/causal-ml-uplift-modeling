@@ -16,8 +16,8 @@ T.titre_page("Partie B. Décider",
 up = D.uplifts_test()
 manque = D.manquantes(["courbe_qini", "valeur_politique", "uplift_par_decile"])
 if up is None or manque:
-    T.en_attente("Cette page a besoin des uplifts et des fonctions du membre 5",
-                 "Lancez le notebook B1 pour produire donnees/uplifts_test.csv.", manque or ["donnees/uplifts_test.csv"])
+    T.en_attente("Section en cours de réalisation",
+                 "Elle s'appuie sur les uplifts prédits par le notebook B1 (membre 4).", manque or ["donnees/uplifts_test.csv"])
     st.stop()
 
 tt, yt = up["t"].values, up["y"].values
@@ -106,7 +106,7 @@ with d:
     fig.update_layout(height=430, title="Les quatre politiques", xaxis=dict(range=[0, tab.Marge.max() * 1.7]),
                       xaxis_title="Marge pour 100 000 clients ($)", showlegend=False)
     st.plotly_chart(fig, width="stretch")
-T.postit("Essayez", "Montez le coût de l'e-mail : le seuil grimpe, moins d'enveloppes partent, et l'écart avec « envoyer à "
+T.postit("À observer", "Quand le coût de l'e-mail augmente, le seuil monte, moins d'enveloppes partent et l'écart avec « envoyer à "
          "tous » se creuse. C'est quand l'e-mail coûte cher que le ciblage par uplift rapporte le plus.", large=True)
 
 # ----------------------------------------------------------------------------- les quatre profils
@@ -160,5 +160,13 @@ with onglets[1]:
                       yaxis_title="Uplift sur la visite (points de %)")
     st.plotly_chart(fig, width="stretch")
     T.note("Chaque décile ne compte qu'environ 1 300 clients : les croix rouges (observé) sont bruitées, c'est normal.")
+with st.expander("Définitions : courbe de Qini et valeur d'une politique"):
+    st.latex(r"Q(k)=Y_T(k)-Y_C(k)\,\frac{N_T(k)}{N_C(k)}")
+    st.markdown("Parmi les k clients les mieux classés : Y<sub>T</sub>, Y<sub>C</sub> visites cumulées chez ceux qui ont reçu "
+                "l'e-mail et chez les autres, N<sub>T</sub>, N<sub>C</sub> leurs effectifs. Le coefficient de Qini est l'aire "
+                "entre cette courbe et la diagonale du ciblage au hasard.", unsafe_allow_html=True)
+    st.latex(r"V(\pi)=0{,}60\cdot\frac1n\sum_i\Big[\pi_i\frac{T_iY_i}{e}+(1-\pi_i)\frac{(1-T_i)Y_i}{1-e}\Big]-0{,}02\cdot\bar\pi")
+    st.markdown("Valeur d'une politique d'envoi π, estimée sur l'échantillon test tiré au sort (e = part des clients "
+                "ayant reçu l'e-mail).")
 
 T.pied()

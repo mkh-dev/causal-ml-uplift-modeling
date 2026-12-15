@@ -142,9 +142,9 @@ with onglets[3]:
     st.markdown("## Retrouver l'effet sans le tirage au sort")
     manque = D.manquantes(FONCTIONS_A)
     if manque:
-        T.en_attente("Cette page se remplira toute seule",
-                     "Dès que les membres 2 et 3 auront codé leurs fonctions, on verra ici le recouvrement du score de "
-                     "propension, puis les quatre estimateurs de l'ATT avec leurs intervalles, face à l'essai.", manque)
+        T.en_attente("Section en cours de réalisation (membres 2 et 3)",
+                     "Cette section affichera le recouvrement du score de propension, puis les quatre estimateurs de "
+                     "l'ATT avec leurs intervalles bootstrap, comparés à l'essai.", manque)
         T.etapes([("Score de propension.", "Probabilité d'être traité, sachant ses caractéristiques."),
                   ("Support commun.", "Ne garder que les témoins qui ressemblent à un traité."),
                   ("Quatre estimateurs.", "g-computation, IPW, appariement et AIPW."),
@@ -186,8 +186,8 @@ with onglets[4]:
                 "un n'a pas corrigé tout le biais.")
     manque = D.manquantes(FONCTIONS_A)
     if manque:
-        T.en_attente("En attente des fonctions du membre 3",
-                     "On comparera ici l'effet placebo estimé par IPW et AIPW avec le même calcul dans l'essai.", manque)
+        T.en_attente("Section en cours de réalisation (membre 3)",
+                     "Elle comparera l'effet placebo estimé par IPW et AIPW avec le même calcul dans l'essai.", manque)
     else:
         cov_p = ("age", "educ", "black", "hisp", "marr", "nodegree", "re74", "u74")
         res_p = estimations(obs, "re75", cov_p, 50)
