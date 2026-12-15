@@ -208,7 +208,7 @@ function dessiner(now) {{
   const t = reduit ? 99999 : now - t0;
   ctx.clearRect(0, 0, W, H);
   // axe des revenus
-  ctx.strokeStyle = '#CBD0DA'; ctx.lineWidth = 1;
+  ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1;
   [0, 10000, 20000, 30000].forEach(v => {{ ctx.beginPath(); ctx.moveTo(40, Y(v)); ctx.lineTo(W - 10, Y(v)); ctx.stroke();
     ctx.font = '12px IBM Plex Sans'; ctx.fillStyle = '#6B7280'; ctx.textAlign = 'left';
     ctx.fillText(v === 0 ? '0 $' : (v / 1000) + ' k$', 2, Y(v) + 4); }});

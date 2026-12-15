@@ -1,4 +1,4 @@
-"""Identité visuelle : le cahier d'écolier (grands carreaux Seyès) d'une enquête causale.
+"""Identité visuelle : le cahier d'une enquête causale, sur fond blanc.
 
 Encre bleue de stylo-plume pour le récit, stylo rouge pour les erreurs (le biais),
 surligneur pour les chiffres clés, Post-it pour les choses à retenir, et les graphiques
@@ -42,35 +42,22 @@ html, body, .stApp, p, li, label, input, button, textarea, select, .stMarkdown {
 header[data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stToolbar"], [data-testid="stDecoration"] {{ display: none; }}
 
-/* --- la page : papier Seyès, marge rouge ------------------------------------------- */
-.stApp {{ background: {PAPIER}; }}
-[data-testid="stMain"] {{
-  --marge: 64px;
-  background-color: {PAPIER};
-  background-image:
-    linear-gradient(90deg, transparent 0 calc(var(--marge) - 1px), #E58A93 calc(var(--marge) - 1px) calc(var(--marge) + 1px), transparent calc(var(--marge) + 1px)),
-    repeating-linear-gradient(0deg, transparent 0 31px, #B9B4E3 31px 32px),
-    repeating-linear-gradient(0deg, transparent 0 7px, #E4E1F5 7px 8px),
-    repeating-linear-gradient(90deg, transparent 0 31px, #ECEAF8 31px 32px);
-  background-attachment: local;
-}}
-.block-container {{ max-width: 1160px; padding: 2.6rem 2.4rem 5rem 6rem; margin-left: 0; }}
-@media (max-width: 760px) {{ [data-testid="stMain"] {{ --marge: 14px; }} .block-container {{ padding: 1.4rem 1rem 4rem 1.6rem; }} }}
+/* --- la page : fond blanc uni ---------------------------------------------------------- */
+.stApp, [data-testid="stMain"] {{ background: #FFFFFF; }}
+.block-container {{ max-width: 1120px; padding: 2.4rem 2.4rem 5rem 2.4rem; }}
+@media (max-width: 760px) {{ .block-container {{ padding: 1.4rem 1rem 4rem 1rem; }} }}
 
 h1, h2, h3, h4 {{ font-family: 'Bricolage Grotesque', sans-serif; color: {ENCRE}; letter-spacing: -0.015em; }}
 h2 {{ font-weight: 800 !important; font-size: 1.9rem !important; margin-top: 2.2rem !important; }}
 h3 {{ font-weight: 600 !important; }}
 
-/* --- couverture du cahier : la barre latérale --------------------------------------- */
-[data-testid="stSidebar"] {{ background: #23418F; background-image:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 7px); border-right: 0; }}
-[data-testid="stSidebar"] * {{ color: #E8ECF8 !important; }}
+/* --- barre latérale sobre --------------------------------------------------------------- */
+[data-testid="stSidebar"] {{ background: #F7F7F5; border-right: 1px solid #E6E6E1; }}
+[data-testid="stSidebar"] * {{ color: {TEXTE} !important; }}
 [data-testid="stSidebarNav"] a {{ border-radius: 4px; }}
 [data-testid="stSidebarNav"] a[aria-current="page"] {{ background: {STABILO} !important; }}
-[data-testid="stSidebarNav"] a[aria-current="page"] span, [data-testid="stSidebarNav"] a[aria-current="page"] p {{ color: {TEXTE} !important; font-weight: 600; }}
-.etiquette {{ background: #FFFFFF; border-radius: 10px; padding: 14px 16px 12px; margin: 4px 2px 18px;
-  box-shadow: 0 2px 0 rgba(0,0,0,.18); position: relative; }}
-.etiquette::before {{ content: ""; position: absolute; inset: 6px; border: 1.5px solid #23418F; border-radius: 6px; }}
+[data-testid="stSidebarNav"] a[aria-current="page"] span, [data-testid="stSidebarNav"] a[aria-current="page"] p {{ font-weight: 600; }}
+.etiquette {{ padding: 6px 4px 10px; margin: 4px 0 10px; border-bottom: 1px solid #E6E6E1; }}
 .etiquette .l1, .etiquette .l2 {{ position: relative; color: {TEXTE} !important; }}
 .etiquette .l1 {{ font-family: 'Caveat', cursive; font-size: 1.65rem; line-height: 1; color: {ENCRE} !important; }}
 .etiquette .l2 {{ font-size: .78rem; margin-top: 4px; color: #4B5563 !important; }}

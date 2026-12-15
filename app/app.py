@@ -28,7 +28,7 @@ with st.sidebar:
 st.navigation(pages, position="sidebar").run()
 
 with st.sidebar:
-    st.markdown("<div style='margin-top:22px;font-size:.84rem;line-height:1.55;opacity:.9'>"
+    st.markdown("<div style='margin-top:22px;font-size:.84rem;line-height:1.55;color:#4B5563'>"
                 "Données : l'essai NSW de LaLonde (1976-77) et l'A/B test e-mail de Kevin Hillstrom (2008).<br><br>"
-                "<a href='https://github.com/mkh-dev/causal-ml-uplift-modeling' target='_blank' "
-                "style='color:#FFE45E'>Voir le code sur GitHub</a></div>", unsafe_allow_html=True)
+                "<a href='https://github.com/mkh-dev/causal-ml-uplift-modeling' target='_blank'>Voir le code sur GitHub</a>"
+                "</div>", unsafe_allow_html=True)
