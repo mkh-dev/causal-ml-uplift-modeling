@@ -1,0 +1,21 @@
+# Données (téléchargées au premier chargement)
+donnees/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Jupyter
+.ipynb_checkpoints/
+notebooks/projet_final.ipynb
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Script de publication (local)
+publier_github.bat
+publier_log.txt
+_issues/
