@@ -19,3 +19,6 @@ Thumbs.db
 publier_github.bat
 publier_log.txt
 _issues/
+_local/
+rapport/figures/
+rapport/resultats_b2.json

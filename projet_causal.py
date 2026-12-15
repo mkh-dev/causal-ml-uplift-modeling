@@ -323,15 +323,25 @@ def courbe_qini(score, y, t) -> tuple[np.ndarray, np.ndarray]:
         Q(k) = Y_T(k) - Y_C(k) * N_T(k) / N_C(k)
     (Y_T, Y_C : sommes des résultats ; N_T, N_C : effectifs ; Q = 0 si N_C = 0).
     Renvoie (x, q) avec x = k / n de 0 à 1 et q de longueur n + 1 (q[0] = 0)."""
-    # TODO (membre 5)
-    raise NotImplementedError
+    ordre = np.argsort(-np.asarray(score, dtype=float), kind="stable")   # meilleurs scores d'abord
+    y = np.asarray(y, dtype=float)[ordre]
+    t = np.asarray(t)[ordre]
+    y_t = np.cumsum(y * t)              # résultats cumulés chez les traités ciblés
+    y_c = np.cumsum(y * (1 - t))        # résultats cumulés chez les témoins ciblés
+    n_t = np.cumsum(t)
+    n_c = np.cumsum(1 - t)
+    # gain incrémental : traités - témoins remis à l'échelle des traités
+    q = np.where(n_c > 0, y_t - y_c * n_t / np.maximum(n_c, 1), 0.0)
+    n = len(y)
+    return np.arange(n + 1) / n, np.concatenate([[0.0], q])
 
 
 def coefficient_qini(x, q) -> float:
     """Aire entre la courbe de Qini et la diagonale (ciblage aléatoire, de 0 à q[-1]),
     calculée par la méthode des trapèzes. > 0 : mieux que le hasard."""
-    # TODO (membre 5)
-    raise NotImplementedError
+    x, q = np.asarray(x, dtype=float), np.asarray(q, dtype=float)
+    ecart = q - x * q[-1]               # courbe - diagonale du ciblage aléatoire
+    return float(np.sum((ecart[1:] + ecart[:-1]) / 2 * np.diff(x)))
 
 
 def uplift_par_decile(score, y, t, n: int = 10) -> pd.DataFrame:
@@ -339,8 +349,16 @@ def uplift_par_decile(score, y, t, n: int = 10) -> pd.DataFrame:
     hauts) ; pour chacun, uplift prédit moyen et uplift observé
     (moyenne traités - moyenne témoins).
     Colonnes : "decile", "uplift_predit", "uplift_observe"."""
-    # TODO (membre 5)
-    raise NotImplementedError
+    d = pd.DataFrame({"score": np.asarray(score, dtype=float),
+                      "y": np.asarray(y, dtype=float), "t": np.asarray(t)})
+    rang = d["score"].rank(method="first", ascending=False)       # 1 = meilleur score
+    d["decile"] = pd.qcut(rang, n, labels=range(1, n + 1)).astype(int)
+    lignes = []
+    for dec, g in d.groupby("decile"):
+        observe = g.loc[g.t == 1, "y"].mean() - g.loc[g.t == 0, "y"].mean()
+        lignes.append({"decile": dec, "uplift_predit": g["score"].mean(),
+                       "uplift_observe": observe, "n": len(g)})
+    return pd.DataFrame(lignes)
 
 
 def valeur_politique(envoyer, y, t, valeur: float = 0.60, cout: float = 0.02) -> float:
@@ -348,5 +366,9 @@ def valeur_politique(envoyer, y, t, valeur: float = 0.60, cout: float = 0.02) ->
     estimée sur l'échantillon test randomisé par pondération :
         V = valeur * moyenne[ envoyer*T*Y/e + (1-envoyer)*(1-T)*Y/(1-e) ] - cout * moyenne(envoyer)
     avec e = proportion de traités."""
-    # TODO (membre 5)
-    raise NotImplementedError
+    s = np.asarray(envoyer, dtype=float)
+    y, t = np.asarray(y, dtype=float), np.asarray(t)
+    e = t.mean()                        # probabilité d'envoi connue (randomisation)
+    # on ne garde que les clients dont le bras tiré au sort coïncide avec la décision
+    resultat_politique = s * t * y / e + (1 - s) * (1 - t) * y / (1 - e)
+    return float(valeur * resultat_politique.mean() - cout * s.mean())
