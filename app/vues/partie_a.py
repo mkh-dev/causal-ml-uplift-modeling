@@ -46,16 +46,15 @@ with onglets[0]:
         if var == "re75":
             part0 = groupes["Traités NSW"]["u75"].mean() * 100
             T.note_graphique(fig, 300, part0 * .9, f"{part0:.0f} % des bénéficiaires<br>ne gagnaient rien", ax=90, ay=10)
-        st.plotly_chart(fig, width="stretch")
+        T.graphique(fig)
     with d:
         parts = {"Sans revenu en 1975": "u75", "Sans diplôme": "nodegree", "Marié(e)": "marr"}
         fig2 = go.Figure()
         for nom in groupes:
             fig2.add_trace(go.Bar(x=list(parts), y=[groupes[nom][c].mean() * 100 for c in parts.values()], name=nom,
                                   marker_color=couleurs[nom], hovertemplate="%{y:.0f} %<extra>" + nom + "</extra>"))
-        fig2.update_layout(barmode="group", height=400, title="Profils, en % du groupe", yaxis_title="%",
-                           legend=dict(y=-0.18, yanchor="top"))
-        st.plotly_chart(fig2, width="stretch")
+        fig2.update_layout(barmode="group", height=400, title="Profils, en % du groupe", yaxis_title="%")
+        T.graphique(fig2)
     T.postit("À retenir",
              "Les témoins tirés au sort ressemblent aux traités : c'est tout l'intérêt du tirage au sort. La population "
              "générale, elle, gagnait beaucoup plus <i>avant</i> le programme. Comparer les deux, c'est comparer des "
@@ -79,7 +78,7 @@ with onglets[1]:
                           yaxis=dict(range=[min(naif["effet"], biais) * 1.3, ref["effet"] * 3]))
         T.note_graphique(fig, "Biais de sélection", biais * .55, "l'écart existait<br>avant le programme",
                          ax=110, ay=-20, rouge=True)
-        st.plotly_chart(fig, width="stretch")
+        T.graphique(fig)
     with d:
         st.latex(r"\underbrace{E[Y\mid T=1]-E[Y\mid T=0]}_{\text{naïf}}=\underbrace{E[Y(1)-Y(0)\mid T=1]}_{\text{ATT}}"
                  r"+\underbrace{E[Y(0)\mid T=1]-E[Y(0)\mid T=0]}_{\text{biais}}")
@@ -163,7 +162,7 @@ with onglets[3]:
                                        marker_color=T.ENCRE, opacity=.65, nbinsx=30))
             fig.update_layout(barmode="overlay", height=430, title="Recouvrement du score (logit)",
                               xaxis_title="logit du score de propension", yaxis_title="% du groupe")
-            st.plotly_chart(fig, width="stretch")
+            T.graphique(fig)
             obs_s, ps_s = cp.restreindre_support(obs, ps)
             w = cp.poids_att(obs_s.treat.values, ps_s)
             T.note(f"{int((obs_s.treat == 0).sum()):,} témoins sur {int((obs.treat == 0).sum()):,} ressemblent à un traité, "
@@ -174,8 +173,8 @@ with onglets[3]:
                                                "Haut": naif["haut"]}]), res,
                                 pd.DataFrame([{"Estimateur": "Essai randomisé", "Effet": ref["effet"], "Bas": ref["bas"],
                                                "Haut": ref["haut"]}])])
-            st.plotly_chart(forest(lignes, ref["effet"], "Effet du programme (ATT, $)",
-                                   [T.ROUGE] + [T.ENCRE] * len(res) + ["#1E8A5A"], "l'essai"), width="stretch")
+            T.graphique(forest(lignes, ref["effet"], "Effet du programme (ATT, $)",
+                                   [T.ROUGE] + [T.ENCRE] * len(res) + ["#1E8A5A"], "l'essai"))
         T.postit("Comment lire", "Un estimateur convainc si son losange tombe près de la ligne verte et si son intervalle "
                  "la contient. L'AIPW reste juste si le modèle du revenu <i>ou</i> celui du score est bon.", large=True)
 
@@ -194,7 +193,7 @@ with onglets[4]:
         e_p = D.ecart_welch(nsw.loc[nsw.treat == 1, "re75"], nsw.loc[nsw.treat == 0, "re75"])
         lignes = pd.concat([res_p, pd.DataFrame([{"Estimateur": "Essai randomisé", "Effet": e_p["effet"],
                                                    "Bas": e_p["bas"], "Haut": e_p["haut"]}])])
-        st.plotly_chart(forest(lignes, 0, "« Effet » placebo sur le revenu 1975 ($)",
-                               ["#6C4AB6"] * len(res_p) + ["#1E8A5A"], "effet attendu : 0"), width="stretch")
+        T.graphique(forest(lignes, 0, "« Effet » placebo sur le revenu 1975 ($)",
+                               ["#6C4AB6"] * len(res_p) + ["#1E8A5A"], "effet attendu : 0"))
 
 T.pied()

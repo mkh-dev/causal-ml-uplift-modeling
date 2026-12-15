@@ -94,7 +94,7 @@ with g:
     fig.update_layout(height=430, title="Marge selon la part de clients ciblés",
                       xaxis_title="Part des clients ciblés, des plus réceptifs aux moins réceptifs (%)",
                       yaxis_title="Marge pour 100 000 clients ($)")
-    st.plotly_chart(fig, width="stretch")
+    T.graphique(fig)
 with d:
     tab = pd.DataFrame({"Politique": list(vals), "Marge": list(vals.values()),
                         "Ciblés": [e.mean() for e in pol.values()]}).sort_values("Marge")
@@ -105,7 +105,7 @@ with d:
                            textposition="outside", cliponaxis=False, textfont=dict(size=11)))
     fig.update_layout(height=430, title="Les quatre politiques", xaxis=dict(range=[0, tab.Marge.max() * 1.7]),
                       xaxis_title="Marge pour 100 000 clients ($)", showlegend=False)
-    st.plotly_chart(fig, width="stretch")
+    T.graphique(fig)
 T.postit("À observer", "Quand le coût de l'e-mail augmente, le seuil monte, moins d'enveloppes partent et l'écart avec « envoyer à "
          "tous » se creuse. C'est quand l'e-mail coûte cher que le ciblage par uplift rapporte le plus.", large=True)
 
@@ -140,7 +140,7 @@ with onglets[0]:
     T.note_graphique(fig, 70, q_[-1] * .7, "envoyer au hasard", ax=40, ay=50)
     fig.update_layout(height=460, title="Visites gagnées en ciblant d'abord les clients les mieux classés",
                       xaxis_title="Part des clients ciblés (%)", yaxis_title="Visites supplémentaires")
-    st.plotly_chart(fig, width="stretch")
+    T.graphique(fig)
     rang = sorted(coefs, key=coefs.get, reverse=True)
     T.postit("Le verdict",
              f"Le meilleur tri vient du <b>{rang[0]}</b> (coefficient de Qini {fr(coefs[rang[0]], 1)}). La règle métier "
@@ -158,7 +158,7 @@ with onglets[1]:
     fig.update_layout(height=430, title=f"Prédit ou observé, décile par décile ({choix})",
                       xaxis=dict(title="Décile de score (1 = jugés les plus réceptifs)", dtick=1),
                       yaxis_title="Uplift sur la visite (points de %)")
-    st.plotly_chart(fig, width="stretch")
+    T.graphique(fig)
     T.note("Chaque décile ne compte qu'environ 1 300 clients : les croix rouges (observé) sont bruitées, c'est normal.")
 with st.expander("Définitions : courbe de Qini et valeur d'une politique"):
     st.latex(r"Q(k)=Y_T(k)-Y_C(k)\,\frac{N_T(k)}{N_C(k)}")

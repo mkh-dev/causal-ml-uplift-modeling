@@ -64,11 +64,8 @@ h3 {{ font-weight: 600 !important; }}
 .etiquette .l2 {{ font-size: .78rem; margin-top: 4px; color: #4B5563 !important; }}
 
 /* --- graphiques imprimés et collés au scotch ---------------------------------------- */
-[data-testid="stPlotlyChart"] {{ background: #FFFFFF; padding: 14px 14px 6px; border-radius: 2px;
-  box-shadow: 0 1px 1px rgba(30,37,43,.08), 0 6px 14px -8px rgba(30,37,43,.25); position: relative; margin-top: 14px; }}
-[data-testid="stPlotlyChart"]::before {{ content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 24px;
-  transform: translateX(-50%) rotate(-2.5deg); background: rgba(236,226,190,.78);
-  box-shadow: 0 1px 2px rgba(0,0,0,.08); z-index: 2; }}
+[data-testid="stPlotlyChart"] {{ background: #FFFFFF; padding: 0; border-radius: 4px; overflow: hidden;
+  border: 1px solid #ECECE8; box-shadow: 0 6px 16px -12px rgba(30,37,43,.35); position: relative; margin-top: 10px; }}
 [data-testid="stDataFrame"] {{ background: #FFFFFF; box-shadow: 0 1px 1px rgba(30,37,43,.08); }}
 
 /* --- onglets : intercalaires --------------------------------------------------------- */
@@ -198,7 +195,7 @@ pio.templates["cahier"] = go.layout.Template(layout=go.Layout(
     yaxis=dict(gridcolor="#EEF0F6", zerolinecolor="#9AA3AD", linecolor="rgba(0,0,0,0)"),
     legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h", yanchor="bottom", y=1.0, xanchor="left", x=0,
                 font=dict(size=12)),
-    margin=dict(l=10, r=14, t=86, b=10),
+    margin=dict(l=24, r=24, t=90, b=30),
     hoverlabel=dict(bgcolor=TEXTE, font_color="#FFFFFF", bordercolor=TEXTE, font_family="IBM Plex Sans"),
     title=dict(font=dict(family="Bricolage Grotesque, sans-serif", size=17, color=ENCRE), x=0, xanchor="left",
                y=0.985, yref="container", yanchor="top"),
@@ -213,3 +210,22 @@ def note_graphique(fig: go.Figure, x, y, texte: str, ax: float = 40, ay: float =
     fig.add_annotation(x=x, y=y, xref=xref, yref=yref, text=texte, showarrow=True, ax=ax, ay=ay,
                        arrowhead=2, arrowwidth=1.6, arrowcolor=coul,
                        font=dict(family="Caveat, cursive", size=21, color=coul), align="left")
+
+
+def graphique(fig: go.Figure) -> None:
+    """Affiche une figure Plotly avec le style du projet, fixé explicitement sur la figure
+    (certaines versions de Streamlit remplacent sinon fond, police et marges)."""
+    fig.update_layout(template=pio.templates["cahier"], paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
+                      font=dict(family="IBM Plex Sans, system-ui, sans-serif", size=13, color=TEXTE),
+                      hoverlabel=dict(bgcolor=TEXTE, font_color="#FFFFFF", bordercolor=TEXTE))
+    m = fig.layout.margin
+    fig.update_layout(margin=dict(l=m.l if m.l is not None else 24, r=m.r if m.r is not None else 24,
+                                  t=m.t if m.t is not None else 90, b=m.b if m.b is not None else 30))
+    if fig.layout.title.text:
+        fig.update_layout(title=dict(font=dict(family="Bricolage Grotesque, sans-serif", size=17, color=ENCRE),
+                                     x=0.02, xanchor="left", y=0.97, yref="container", yanchor="top"))
+    fig.update_xaxes(automargin=True, gridcolor="#EEF0F6", zerolinecolor="#9AA3AD", linecolor=TEXTE,
+                     title_font=dict(size=13, color="#4B5563"))
+    fig.update_yaxes(automargin=True, gridcolor="#EEF0F6", zerolinecolor="#9AA3AD",
+                     title_font=dict(size=13, color="#4B5563"))
+    st.plotly_chart(fig, width="stretch", theme=None)

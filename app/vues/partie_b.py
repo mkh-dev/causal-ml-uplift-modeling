@@ -50,7 +50,7 @@ with onglets[0]:
         fig.add_hline(y=0, line=dict(color=T.TEXTE, width=1))
         fig.update_layout(height=340, title=lab, yaxis_title=unite, bargap=.45)
         with col_st:
-            st.plotly_chart(fig, width="stretch")
+            T.graphique(fig)
     T.postit("Lecture", "Les deux e-mails font nettement venir des clients sur le site, l'e-mail Hommes encore plus que "
              "l'e-mail Femmes. Sur l'achat et la dépense, les effets sont plus petits et bien plus incertains : peu de "
              "clients achètent en deux semaines, les intervalles sont donc larges.", large=True)
@@ -93,7 +93,7 @@ with onglets[1]:
                        xanchor="right", yanchor="bottom", font=dict(family="Caveat", size=21, color=T.ROUGE))
     fig.update_layout(height=430, title=f"Uplift sur la visite selon « {dim_lab.lower()} »", yaxis_title="points de %",
                       bargap=.35)
-    st.plotly_chart(fig, width="stretch")
+    T.graphique(fig)
     T.postit("C'est tout l'intérêt du ciblage",
              "Si l'effet était le même pour tous, l'effet moyen suffirait. Ici, l'e-mail Femmes agit surtout sur les "
              "clients qui achètent déjà des articles femmes : l'envoyer aux autres coûte presque autant pour un gain bien "
@@ -119,14 +119,14 @@ with onglets[2]:
                                         meanline_visible=True, points=False))
             fig.update_layout(height=430, showlegend=False, yaxis_title="uplift prédit (points de %)",
                               title=f"Uplift prédit sur {len(up):,} clients test".replace(",", " "))
-            st.plotly_chart(fig, width="stretch")
+            T.graphique(fig)
         with d:
             corr = up[D.APPRENANTS].corr()
             fig = go.Figure(go.Heatmap(z=corr.values, x=D.APPRENANTS, y=D.APPRENANTS, zmin=0, zmax=1,
                                        colorscale=[[0, "#FFFFFF"], [1, T.ENCRE]],
                                        text=np.round(corr.values, 2), texttemplate="%{text}", showscale=False))
             fig.update_layout(height=430, title="Les modèles sont-ils d'accord ?", yaxis=dict(autorange="reversed"))
-            st.plotly_chart(fig, width="stretch")
+            T.graphique(fig)
         par = up.groupby("womens")[D.APPRENANTS].mean().mul(100).T
         par.columns = ["N'achète pas d'articles femmes", "Achète des articles femmes"]
         st.dataframe(par.map(lambda v: f"{v:+.2f} pts".replace(".", ",")), width="stretch")
