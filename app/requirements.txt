@@ -1,0 +1,9 @@
+# Dépendances de l'application, lues par Streamlit Community Cloud
+streamlit>=1.48
+plotly>=5.20
+numpy
+pandas
+scikit-learn
+statsmodels
+scipy
+causaldata

@@ -165,7 +165,8 @@ def anim_tirage(traites, temoins, cps, moyennes: dict, hauteur: int = 470) -> No
     data = {"t": np.round(np.minimum(traites, 32000)).tolist(), "c": np.round(np.minimum(temoins, 32000)).tolist(),
             "p": np.round(np.minimum(cps, 32000)).tolist(), "m": moyennes}
     html = f"""{POLICE}
-<div id="scene" style="position:relative;font-family:'IBM Plex Sans',sans-serif">
+<style>body{{margin:0}}</style>
+<div id="scene" style="position:relative;font-family:'IBM Plex Sans',sans-serif;padding-bottom:14px">
   <canvas id="cv" style="width:100%;height:{hauteur - 52}px;display:block"></canvas>
   <button id="rejouer" style="margin-top:8px;border:2px solid {T.ENCRE};background:{T.CARTE};color:{T.ENCRE};
     font-family:'Caveat',cursive;font-size:22px;padding:2px 16px 4px;border-radius:6px;cursor:pointer;
@@ -212,7 +213,13 @@ function accolade(x, ya, yb, coul, u, texte, sous) {{
   if (u >= 1) {{ trait(x - 7, yb, x + 7, yb, coul, 2.4, 1);
     const ym = (ya + yb) / 2; ctx.font = '30px Caveat'; const lw = Math.max(ctx.measureText(texte).width, (ctx.font = '21px Caveat', ctx.measureText(sous).width));
     ctx.fillStyle = L.fondTexte; ctx.fillRect(x + 9, ym - 30, lw + 12, 58);
-    ecrire(texte, x + 14, ym - 4, coul, 30, 'left'); ecrire(sous, x + 14, ym + 20, coul, 21, 'left'); }}
+    ecrire(texte, x + 14, ym - 4, coul, 30, 'left'); ecrire(sous, x + 14, ym + 20, coul, 21, 'left');
+    return x + 14 + lw; }}
+  return x;
+}}
+function largeur(texte, sous) {{
+  ctx.font = '30px Caveat'; const a = ctx.measureText(texte).width; ctx.font = '21px Caveat';
+  return Math.max(a, ctx.measureText(sous).width);
 }}
 function dessiner(now) {{
   if (t0 === null) t0 = now;
@@ -249,12 +256,13 @@ function dessiner(now) {{
   if (u1 >= 1) {{ ecrire(L.moyenne, col('t') - W * .085, ym.t + 5, C.encre, 20, 'right'); }}
   // comparaisons
   const fx = n => L.en ? (n > 0 ? '+' : '−') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US') : (n > 0 ? '+' : '−') + Math.abs(Math.round(n)).toLocaleString('fr-FR') + ' $';
+  const xv = col('c') + W * .1, xr = Math.max(col('p') - W * .13, xv + 14 + largeur(fx(D.m.t - D.m.c), L.vrai) + 26);
   if (t > 5500) {{
-    const u3 = ease((t - 5500) / 900), xa = col('t') + W * .085, xb = col('p') - W * .115;
+    const u3 = ease((t - 5500) / 900), xa = col('t') + W * .085, xb = xr + 15;
     ctx.setLineDash([6, 6]); trait(xa, ym.t, xb, ym.t, C.rouge, 1.8, u3); ctx.setLineDash([]);
   }}
-  accolade(col('c') + W * .1, ym.c, ym.t, C.encre, (t - 3500) / 700, fx(D.m.t - D.m.c), L.vrai);
-  if (t > 5500) accolade(col('p') - W * .13, ym.t, ym.p, C.rouge, (t - 6300) / 700, fx(D.m.t - D.m.p), L.naif);
+  accolade(xv, ym.c, ym.t, C.encre, (t - 3500) / 700, fx(D.m.t - D.m.c), L.vrai);
+  if (t > 5500) accolade(xr, ym.t, ym.p, C.rouge, (t - 6300) / 700, fx(D.m.t - D.m.p), L.naif);
   if (t < 7400) requestAnimationFrame(dessiner);
 }}
 function lancer() {{ taille(); preparer(); t0 = null; requestAnimationFrame(dessiner); }}
@@ -262,7 +270,7 @@ document.getElementById('rejouer').onclick = lancer;
 window.addEventListener('resize', () => {{ taille(); preparer(); t0 = performance.now() - 99999; requestAnimationFrame(dessiner); }});
 (document.fonts ? document.fonts.load('24px Caveat') : Promise.resolve()).then(lancer);
 </script>"""
-    components.html(html, height=hauteur)
+    components.html(html, height=hauteur + 20)
 
 
 # ----------------------------------------------------------------------------- animation 2 : la salle du courrier
