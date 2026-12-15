@@ -1,0 +1,4 @@
+# Dépendances de l'application (hors périmètre du projet noté)
+-r ../requirements.txt
+streamlit>=1.48
+plotly>=5.20

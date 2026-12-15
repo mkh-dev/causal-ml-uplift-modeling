@@ -15,7 +15,7 @@
 **Mesurer un effet causal sans essai randomisé, puis transformer cet effet en décision rentable.**<br/>
 Deux jeux de données publics · deux décisions réelles · des estimateurs codés à la main, sans bibliothèque causale toute faite.
 
-[Le projet](#-le-projet) · [Équipe](#-équipe-et-répartition) · [Démarrage](#-démarrage-rapide) · [Structure](#-structure-du-dépôt) · [Tests](#-tests) · [Workflow](#-workflow-git) · [Livrables](#-livrables)
+[Le projet](#-le-projet) · [Application](#️-application-interactive) · [Équipe](#-équipe-et-répartition) · [Démarrage](#-démarrage-rapide) · [Structure](#-structure-du-dépôt) · [Tests](#-tests) · [Workflow](#-workflow-git) · [Livrables](#-livrables)
 
 </div>
 
@@ -34,6 +34,28 @@ Deux jeux de données publics · deux décisions réelles · des estimateurs cod
 
 > [!NOTE]
 > L'essai randomisé de la partie A donne une **vérité terrain** : on peut juger si les méthodes observationnelles retrouvent le vrai effet, ce qu'on ne peut presque jamais faire dans un vrai projet.
+
+## 🖥️ Application interactive
+
+Une application **Streamlit** présente tout le projet de façon visuelle et pédagogique : le piège du biais de sélection, l'A/B test, les courbes de Qini et un **simulateur de décision** où l'on règle la valeur d'une visite et le coût d'un e-mail pour voir la politique optimale changer en direct.
+
+| Page | Contenu |
+|---|---|
+| **Accueil** | Chiffres clés calculés en direct, les deux questions, la démarche |
+| **Partie A · Le piège du biais de sélection** | Deux populations comparées, décomposition naïf = effet + biais, graphe causal, forest plot des estimateurs, test placebo |
+| **Partie B · L'A/B test e-mail** | Effets moyens avec IC, hétérogénéité par profil client, uplift prédit par les 4 méta-apprenants |
+| **Ciblage et décision** | Courbes et coefficients de Qini, calibration par décile, simulateur de politique d'envoi |
+| **Méthodes expliquées** | ATE/ATT/CATE, ignorabilité, IPW, AIPW, méta-apprenants, Qini, avec les formules |
+
+```bash
+pip install -r app/requirements-app.txt
+streamlit run app/app.py
+```
+
+Sous Windows avec Anaconda : double-cliquer sur `lancer_app.bat`. L'application lit directement `projet_causal.py` : chaque section s'active d'elle-même dès que la fonction correspondante est codée.
+
+> [!NOTE]
+> L'application est un complément hors du projet noté (Streamlit et Plotly ne font pas partie des bibliothèques autorisées pour le rendu).
 
 ## 👥 Équipe et répartition
 
