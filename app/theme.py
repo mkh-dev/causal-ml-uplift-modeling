@@ -40,7 +40,8 @@ html, body, .stApp, p, li, label, input, button, textarea, select, .stMarkdown {
   font-family: 'IBM Plex Sans', system-ui, sans-serif; color: {TEXTE};
 }}
 header[data-testid="stHeader"] {{ background: transparent; }}
-[data-testid="stToolbar"], [data-testid="stDecoration"] {{ display: none; }}
+[data-testid="stDecoration"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] {{ display: none; }}
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {{ display: flex !important; visibility: visible !important; }}
 
 /* --- la page : fond blanc uni ---------------------------------------------------------- */
 .stApp, [data-testid="stMain"] {{ background: #FFFFFF; }}
