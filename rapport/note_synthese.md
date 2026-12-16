@@ -1,6 +1,6 @@
 # Note de synthèse (1 page) — Former, puis cibler
 
-> À exporter en PDF. Une page maximum. Chaque chiffre avec son IC 95 %.
+> Version PDF d'une page : `rapport/note_synthese.pdf`.
 
 ## 1. Les deux questions
 - **Partie A** : le programme NSW a-t-il augmenté les revenus de 1978 de ses bénéficiaires ?

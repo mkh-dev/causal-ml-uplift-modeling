@@ -8,7 +8,6 @@ __pycache__/
 venv/
 # Jupyter
 .ipynb_checkpoints/
-notebooks/projet_final.ipynb
 # Système / éditeurs
 .DS_Store
 Thumbs.db

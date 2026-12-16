@@ -30,11 +30,28 @@ def hillstrom() -> pd.DataFrame:
     return cp.charger_hillstrom()
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner="Estimation des uplifts sur l'échantillon test…")
 def uplifts_test() -> pd.DataFrame | None:
-    if not FICHIER_UPLIFTS.exists():
+    """Uplifts prédits sur l'échantillon test (fichier écrit par le notebook B1).
+
+    Si le fichier n'existe pas (par exemple sur Streamlit Cloud, où `donnees/` n'est pas versionné),
+    on refait le calcul du notebook B1 avec les méta-apprenants de `projet_causal.py`."""
+    if FICHIER_UPLIFTS.exists():
+        return pd.read_csv(FICHIER_UPLIFTS)
+    try:
+        Xa, Xt, ta, tt, ya, yt = cp.preparer_uplift(hillstrom(), bras="femmes", resultat="visit")
+        learners = {"S-learner": cp.s_learner, "T-learner": cp.t_learner,
+                    "X-learner": cp.x_learner, "DR-learner": cp.dr_learner}
+        up = pd.DataFrame({nom: f(Xa, ta, ya, Xt) for nom, f in learners.items()})
+    except NotImplementedError:
         return None
-    return pd.read_csv(FICHIER_UPLIFTS)
+    up = up.assign(t=np.asarray(tt), y=np.asarray(yt), womens=Xt.womens.values, history=Xt.history.values)
+    try:
+        FICHIER_UPLIFTS.parent.mkdir(exist_ok=True)
+        up.to_csv(FICHIER_UPLIFTS, index=False)
+    except OSError:
+        pass
+    return up
 
 
 # ----------------------------------------------------------------------------- statistiques d'affichage

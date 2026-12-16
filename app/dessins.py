@@ -5,7 +5,15 @@ import json
 
 import numpy as np
 import streamlit as st
-import streamlit.components.v1 as components
+
+
+def _cadre_html(html: str, hauteur: int) -> None:
+    """Affiche une animation HTML/JS (st.iframe si disponible, ancienne API sinon)."""
+    if hasattr(st, "iframe"):
+        st.iframe(html, height=hauteur)
+    else:  # versions de Streamlit antérieures à st.iframe
+        import streamlit.components.v1 as components
+        _cadre_html(html, hauteur)
 
 import theme as T
 
@@ -270,7 +278,7 @@ document.getElementById('rejouer').onclick = lancer;
 window.addEventListener('resize', () => {{ taille(); preparer(); t0 = performance.now() - 99999; requestAnimationFrame(dessiner); }});
 (document.fonts ? document.fonts.load('24px Caveat') : Promise.resolve()).then(lancer);
 </script>"""
-    components.html(html, height=hauteur + 20)
+    _cadre_html(html, hauteur + 20)
 
 
 # ----------------------------------------------------------------------------- animation 2 : la salle du courrier
@@ -321,4 +329,4 @@ CL.forEach((c, i) => {{
 }});
 sv.innerHTML = s;
 </script>"""
-    components.html(html, height=hauteur)
+    _cadre_html(html, hauteur)

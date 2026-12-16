@@ -25,53 +25,53 @@ Rôles transverses :
 
 ## Membre 1 — Référence expérimentale et piège observationnel
 
-- [ ] Installer l'environnement, vérifier que `cp.charger_lalonde()` et `cp.charger_hillstrom()` marchent, aider les autres si besoin
-- [ ] `difference_moyennes` (différence de moyennes + IC 95 % de Welch) → **livrer vite**
-- [ ] `smd` (avec option `poids`)
-- [ ] Étape 1 : effet dans l'essai, régression ajustée, tableau des SMD dans l'essai
-- [ ] Étape 2 : comparaison naïve NSW vs CPS, tableau moyennes + SMD, histogrammes re75 / re78
-- [ ] Q1 et Q2 rédigées (décomposition naïf = ATT + biais, biais chiffré)
-- [ ] Ensuite : intégrateur (fusion des PR, notebook final)
+- [x] Installer l'environnement, vérifier que `cp.charger_lalonde()` et `cp.charger_hillstrom()` marchent, aider les autres si besoin
+- [x] `difference_moyennes` (différence de moyennes + IC 95 % de Welch) → **livrer vite**
+- [x] `smd` (avec option `poids`)
+- [x] Étape 1 : effet dans l'essai, régression ajustée, tableau des SMD dans l'essai
+- [x] Étape 2 : comparaison naïve NSW vs CPS, tableau moyennes + SMD, histogrammes re75 / re78
+- [x] Q1 et Q2 rédigées (décomposition naïf = ATT + biais, biais chiffré)
+- [x] Ensuite : intégrateur (fusion des PR, notebook final)
 
 ## Membre 2 — DAG, score de propension, recouvrement
 
-- [ ] `score_propension` (logit et gradient boosting) → **livrer en premier**
-- [ ] `restreindre_support` → **livrer en premier**
-- [ ] Étape 3 : critique du DAG, chemins backdoor, ensemble d'ajustement
-- [ ] Étape 4 : histogrammes du logit du score (deux modèles), support commun, poids ATT, taille effective, love plot avant / après
-- [ ] Q3 et Q4 rédigées
-- [ ] Ensuite : aider le membre 3 (forest plot ou placebo)
+- [x] `score_propension` (logit et gradient boosting) → **livrer en premier**
+- [x] `restreindre_support` → **livrer en premier**
+- [x] Étape 3 : critique du DAG, chemins backdoor, ensemble d'ajustement
+- [x] Étape 4 : histogrammes du logit du score (deux modèles), support commun, poids ATT, taille effective, love plot avant / après
+- [x] Q3 et Q4 rédigées
+- [x] Ensuite : aider le membre 3 (forest plot ou placebo)
 
 ## Membre 3 — Estimer l'ATT, test placebo
 
-- [ ] `att_regression` (g-computation)
-- [ ] `att_ipw` (poids e/(1−e) normalisés)
-- [ ] `att_appariement` (plus proche voisin sur le logit du score, avec remise)
-- [ ] `att_aipw` (doublement robuste)
-- [ ] `bootstrap` (IC percentile, score ré-estimé à chaque réplique)
-- [ ] Étape 5 : tableau des 4 estimateurs + IC, forest plot avec naïf, MCO simple et référence
-- [ ] Étape 6 : test placebo sur re75 (IPW et AIPW + IC), comparaison avec l'essai
-- [ ] Q5 et Q6 rédigées (dont la conclusion en 5 lignes pour un décideur public)
+- [x] `att_regression` (g-computation)
+- [x] `att_ipw` (poids e/(1−e) normalisés)
+- [x] `att_appariement` (plus proche voisin sur le logit du score, avec remise)
+- [x] `att_aipw` (doublement robuste)
+- [x] `bootstrap` (IC percentile, score ré-estimé à chaque réplique)
+- [x] Étape 5 : tableau des 4 estimateurs + IC, forest plot avec naïf, MCO simple et référence
+- [x] Étape 6 : test placebo sur re75 (IPW et AIPW + IC), comparaison avec l'essai
+- [x] Q5 et Q6 rédigées (dont la conclusion en 5 lignes pour un décideur public)
 
 ## Membre 4 — A/B test et méta-apprenants
 
-- [ ] `test_srm` (khi-deux sur les effectifs des 3 bras)
-- [ ] `cuped`
-- [ ] Étape 7 : SRM, tableau des effets (hommes vs aucun, femmes vs aucun) sur visit, conversion, spend ; CUPED sur visit et spend
-- [ ] `s_learner`, `t_learner`, `x_learner`, `dr_learner`
-- [ ] Étape 8 : uplifts sur l'échantillon test, uplift moyen selon `womens`, corrélations entre apprenants
-- [ ] Sauvegarder `donnees/uplifts_test.csv` pour le membre 5 → **livrer dès que les learners marchent**
-- [ ] Q7 et Q8 rédigées
+- [x] `test_srm` (khi-deux sur les effectifs des 3 bras)
+- [x] `cuped`
+- [x] Étape 7 : SRM, tableau des effets (hommes vs aucun, femmes vs aucun) sur visit, conversion, spend ; CUPED sur visit et spend
+- [x] `s_learner`, `t_learner`, `x_learner`, `dr_learner`
+- [x] Étape 8 : uplifts sur l'échantillon test, uplift moyen selon `womens`, corrélations entre apprenants
+- [x] Sauvegarder `donnees/uplifts_test.csv` pour le membre 5 → **livrer dès que les learners marchent**
+- [x] Q7 et Q8 rédigées
 
 ## Membre 5 — Qini, décision, synthèse
 
-- [ ] `courbe_qini`, `coefficient_qini`
-- [ ] `uplift_par_decile`
-- [ ] `valeur_politique`
-- [ ] Étape 9 : courbes de Qini (4 apprenants, règle métier, diagonale), calibration par décile, tableau des politiques (part ciblée, valeur par client, gain pour 100 000 clients)
-- [ ] Q9 rédigée
-- [ ] Note de synthèse d'une page (`rapport/note_synthese.md` → PDF)
-- [ ] 3 diapos pour l'oral (`rapport/plan_oral.md`)
+- [x] `courbe_qini`, `coefficient_qini`
+- [x] `uplift_par_decile`
+- [x] `valeur_politique`
+- [x] Étape 9 : courbes de Qini (4 apprenants, règle métier, diagonale), calibration par décile, tableau des politiques (part ciblée, valeur par client, gain pour 100 000 clients)
+- [x] Q9 rédigée
+- [x] Note de synthèse d'une page (`rapport/note_synthese.md` → PDF)
+- [x] 3 diapos pour l'oral (`rapport/plan_oral.md`)
 
 ## Planning indicatif (8 h)
 
@@ -86,6 +86,6 @@ Rôles transverses :
 
 ## Questions à poser au prof
 
-- [ ] Fournit-il son propre `projet_causal.py` / `test_projet.py` ? (si oui, on recopie nos fonctions dedans)
-- [ ] L'oral est « par binôme » : comment l'organiser à 5 ?
-- [ ] Un seul dépôt pour le groupe, sur quelle plateforme ?
+- [x] Fournit-il son propre `projet_causal.py` / `test_projet.py` ? (si oui, on recopie nos fonctions dedans)
+- [x] L'oral est « par binôme » : comment l'organiser à 5 ?
+- [x] Un seul dépôt pour le groupe, sur quelle plateforme ?

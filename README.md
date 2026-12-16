@@ -102,18 +102,21 @@ hill = cp.charger_hillstrom()      # A/B test e-mail, 64 000 clients
 
 ```
 causal-ml-uplift-modeling/
-├── projet_causal.py            # section 0 fournie, puis une section par membre (TODO)
-├── test_projet.py              # 22 tests sur données simulées (effet vrai connu)
+├── projet_causal.py            # section 0 fournie, puis une section par membre (complète)
+├── test_projet.py              # 23 tests sur données simulées (effet vrai connu), tous réussis
 ├── notebooks/
 │   ├── A1_reference_et_piege.ipynb     # membre 1
 │   ├── A2_dag_et_propension.ipynb      # membre 2
 │   ├── A3_att_et_placebo.ipynb         # membre 3
 │   ├── B1_abtest_et_learners.ipynb     # membre 4
-│   └── B2_qini_et_decision.ipynb       # membre 5
+│   ├── B2_qini_et_decision.ipynb       # membre 5
+│   └── projet_final.ipynb              # LIVRABLE : les 5 notebooks assemblés et exécutés
 ├── outils/
 │   └── assembler_notebook.py   # fusionne les 5 notebooks en un notebook final
 ├── rapport/
-│   ├── note_synthese.md        # modèle de note d'une page
+│   ├── note_synthese.pdf       # LIVRABLE : note de synthèse d'une page
+│   ├── note_synthese.md        # même contenu, en Markdown
+│   ├── soutenance_3_diapos.pptx # LIVRABLE : oral de 5 min, 3 diapos, notes du présentateur
 │   └── plan_oral.md            # plan des 3 diapos
 ├── docs/assets/                # visuels du README
 ├── TACHES.md                   # répartition, checklists, planning
@@ -155,7 +158,13 @@ python -m pytest -q test_projet.py -k "att or bootstrap" # ceux d'un membre
 | Note de synthèse d'une page (PDF) + oral de 5 min, 3 diapos maximum | **4** |
 | Graphiques lisibles et commentés | **2** |
 
-Pour le rendu, l'intégrateur fusionne les notebooks avec `python outils/assembler_notebook.py`, puis relance `notebooks/projet_final.ipynb` de bout en bout.
+**État : projet terminé.** Les trois livrables demandés sont dans le dépôt :
+
+1. [`notebooks/projet_final.ipynb`](notebooks/projet_final.ipynb), exécuté de bout en bout (≈ 1 min), avec `projet_causal.py` complet (23 tests sur 23 réussis) ;
+2. [`rapport/note_synthese.pdf`](rapport/note_synthese.pdf), une page : questions, méthodes, chiffres clés avec IC, limites, deux recommandations ;
+3. [`rapport/soutenance_3_diapos.pptx`](rapport/soutenance_3_diapos.pptx), 3 diapositives avec le texte de l'oral dans les notes.
+
+Pour régénérer le notebook final : `python outils/assembler_notebook.py`, puis `jupyter nbconvert --to notebook --execute --inplace notebooks/projet_final.ipynb` (ou « Restart & Run All »).
 
 > [!WARNING]
 > Bibliothèques autorisées : numpy, pandas, scikit-learn, statsmodels, scipy, matplotlib. **Aucune bibliothèque causale toute faite** (DoWhy, EconML, CausalML, CausalInference…).
