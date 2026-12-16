@@ -37,6 +37,8 @@ Deux jeux de données publics · deux décisions réelles · des estimateurs cod
 
 ## 🖥️ Application interactive
 
+**🌐 Démo en ligne : [causal-uplift.streamlit.app](https://causal-uplift.streamlit.app)**
+
 Une application **Streamlit** présente tout le projet de façon visuelle et pédagogique : le piège du biais de sélection, l'A/B test, les courbes de Qini et un **simulateur de décision** où l'on règle la valeur d'une visite et le coût d'un e-mail pour voir la politique optimale changer en direct.
 
 | Page | Contenu |
