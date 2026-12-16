@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Former, puis cibler : du biais de sélection à l'uplift modeling" width="100%"/>
+<img src="docs/assets/banner.svg" alt="Train, then target: from selection bias to uplift modeling" width="100%"/>
 
 <br/>
 
@@ -9,186 +9,201 @@
 ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
 ![statsmodels](https://img.shields.io/badge/statsmodels-4051B5?style=flat-square)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![Équipe](https://img.shields.io/badge/équipe-5%20membres-6366F1?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-23%20passing-2E8B57?style=flat-square&logo=pytest&logoColor=white)
+![Streamlit](https://img.shields.io/badge/demo-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
-**Mesurer un effet causal sans essai randomisé, puis transformer cet effet en décision rentable.**<br/>
-Deux jeux de données publics · deux décisions réelles · des estimateurs codés à la main, sans bibliothèque causale toute faite.
+**Measure a causal effect without a randomized trial, then turn that effect into a profitable decision.**<br/>
+Two public datasets · two real-world decisions · every estimator implemented from scratch, with no off-the-shelf causal library.
 
-[Le projet](#-le-projet) · [Application](#️-application-interactive) · [Équipe](#-équipe-et-répartition) · [Démarrage](#-démarrage-rapide) · [Structure](#-structure-du-dépôt) · [Tests](#-tests) · [Workflow](#-workflow-git) · [Livrables](#-livrables)
+[Overview](#-overview) · [Live demo](#️-interactive-app) · [Key results](#-key-results) · [Team](#-team) · [Quick start](#-quick-start) · [Repository layout](#-repository-layout) · [Tests](#-tests) · [Deliverables](#-deliverables)
 
 </div>
 
 ---
 
-## 🎯 Le projet
+## 🎯 Overview
 
-<img src="docs/assets/pipeline.svg" alt="Les deux parties du projet et leurs étapes" width="100%"/>
+<img src="docs/assets/pipeline.svg" alt="The two parts of the project and their steps" width="100%"/>
 
-| | **Partie A : évaluer une politique publique** | **Partie B : décider d'une action marketing** |
+| | **Part A: evaluating a public policy** | **Part B: deciding a marketing action** |
 |---|---|---|
-| **Question** | Le programme de formation NSW (1976-77) a-t-il augmenté les revenus ? | À quels clients envoyer l'e-mail promotionnel ? |
-| **Données** | Essai randomisé NSW (445 personnes) + 15 992 témoins CPS | A/B test à 3 bras sur 64 000 clients (Hillstrom, 2008) |
-| **Enjeu** | La comparaison naïve se trompe de signe : il faut corriger le biais de sélection | Cibler ceux que l'e-mail fait changer d'avis, pas ceux qui achètent déjà |
-| **Méthodes** | DAG · score de propension · g-computation · IPW · appariement · AIPW · bootstrap · placebo | SRM · CUPED · S/T/X/DR-learner · courbe de Qini · valeur d'une politique |
+| **Question** | Did the NSW job-training program (1976-77) raise participants' earnings? | Which customers should receive the promotional e-mail? |
+| **Data** | NSW randomized trial (445 people) + 15,992 CPS survey controls | 3-arm A/B test on 64,000 customers (Hillstrom, 2008) |
+| **Challenge** | The naive comparison gets the sign wrong: selection bias must be removed | Target the customers the e-mail actually persuades, not those who would buy anyway |
+| **Methods** | DAG · propensity score · g-computation · IPW · matching · AIPW · bootstrap · placebo test | SRM · CUPED · S/T/X/DR-learners · Qini curve · policy value |
 
 > [!NOTE]
-> L'essai randomisé de la partie A donne une **vérité terrain** : on peut juger si les méthodes observationnelles retrouvent le vrai effet, ce qu'on ne peut presque jamais faire dans un vrai projet.
+> Part A comes with **ground truth**: the randomized trial tells us the true effect, so we can check whether observational methods recover it — something that is almost never possible in a real-world project.
 
-## 🖥️ Application interactive
+## 🖥️ Interactive app
 
 <p align="center">
-  <a href="https://causal-uplift.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Ouvrir l'application en ligne"/></a>
+  <a href="https://causal-uplift.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open the live app"/></a>
 </p>
 
-**🌐 Démo en ligne : [causal-uplift.streamlit.app](https://causal-uplift.streamlit.app)** (français / anglais, mode clair / sombre)
+**🌐 Live demo: [causal-uplift.streamlit.app](https://causal-uplift.streamlit.app)** (English / French, light / dark mode)
 
 <table>
   <tr>
-    <td width="50%"><a href="https://causal-uplift.streamlit.app"><img src="docs/assets/app_accueil.jpg" alt="Page d'accueil : le biais de sélection en animation"/></a><br/><sub><b>Accueil</b> : le biais de sélection, en animation</sub></td>
-    <td width="50%"><a href="https://causal-uplift.streamlit.app/partie_a"><img src="docs/assets/app_partie_a.jpg" alt="Partie A : effet réel, comparaison naïve et biais de sélection"/></a><br/><sub><b>Partie A</b> : effet réel, comparaison naïve, biais</sub></td>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app"><img src="docs/assets/app_accueil.jpg" alt="Home page: selection bias, animated"/></a><br/><sub><b>Overview</b>: selection bias, animated</sub></td>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app/partie_a"><img src="docs/assets/app_partie_a.jpg" alt="Part A: true effect, naive comparison and selection bias"/></a><br/><sub><b>Part A</b>: true effect, naive comparison, bias</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://causal-uplift.streamlit.app/partie_b"><img src="docs/assets/app_partie_b.jpg" alt="Partie B : l'A/B test e-mail de Hillstrom"/></a><br/><sub><b>Partie B</b> : l'A/B test e-mail</sub></td>
-    <td width="50%"><a href="https://causal-uplift.streamlit.app/ciblage"><img src="docs/assets/app_ciblage.jpg" alt="Simulateur de ciblage : à qui envoyer l'e-mail"/></a><br/><sub><b>Ciblage</b> : simulateur de politique d'envoi</sub></td>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app/partie_b"><img src="docs/assets/app_partie_b.jpg" alt="Part B: Hillstrom's e-mail A/B test"/></a><br/><sub><b>Part B</b>: the e-mail A/B test</sub></td>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app/ciblage"><img src="docs/assets/app_ciblage.jpg" alt="Targeting simulator: who should get the e-mail"/></a><br/><sub><b>Targeting</b>: send-policy simulator</sub></td>
   </tr>
 </table>
 
-Une application **Streamlit** présente tout le projet de façon visuelle et pédagogique : le piège du biais de sélection, l'A/B test, les courbes de Qini et un **simulateur de décision** où l'on règle la valeur d'une visite et le coût d'un e-mail pour voir la politique optimale changer en direct.
+A **Streamlit** app walks through the whole project visually: the selection-bias trap, the A/B test, Qini curves, and a **decision simulator** where you set the value of a visit and the cost of an e-mail and watch the optimal policy update live.
 
-| Page | Contenu |
+| Page | Content |
 |---|---|
-| **Présentation du projet** | Chiffres clés calculés en direct, les deux questions, la démarche |
-| **Partie A · Le piège du biais de sélection** | Deux populations comparées, décomposition naïf = effet + biais, graphe causal, forest plot des estimateurs, test placebo |
-| **Partie B · L'A/B test e-mail** | Effets moyens avec IC, hétérogénéité par profil client, uplift prédit par les 4 méta-apprenants |
-| **Partie B · Qui doit recevoir l'e-mail ?** | Courbes et coefficients de Qini, calibration par décile, simulateur de politique d'envoi |
+| **Project overview** | Key figures computed live, the two questions, the approach |
+| **Part A · The selection bias trap** | Treated vs. general population, naive = effect + bias decomposition, causal graph, forest plot of estimators, placebo test |
+| **Part B · The e-mail A/B test** | Average effects with CIs, heterogeneity by customer profile, uplift predicted by the 4 meta-learners |
+| **Part B · Who should get the e-mail?** | Qini curves and coefficients, decile calibration, send-policy simulator |
 
 ```bash
 pip install -r app/requirements-app.txt
 streamlit run app/app.py
 ```
 
-Sous Windows avec Anaconda : double-cliquer sur `lancer_app.bat`. L'application calcule tout en direct à partir de `projet_causal.py`.
+On Windows with Anaconda, simply double-click `lancer_app.bat`. Every figure is computed live from `projet_causal.py`.
 
 > [!NOTE]
-> L'application est un complément hors du projet noté (Streamlit et Plotly ne font pas partie des bibliothèques autorisées pour le rendu).
+> The app is a companion to the graded project (Streamlit and Plotly are not among the libraries allowed for the submission).
 
-## 👥 Équipe et répartition
+## 📊 Key results
 
-<img src="docs/assets/equipe.svg" alt="Rôles des 5 membres et dépendances entre eux" width="100%"/>
+| Result | Estimate | 95% CI |
+|---|---|---|
+| **A** · Effect in the randomized trial (benchmark) | **+$1,794** | [474 ; 3,115] |
+| **A** · Naive comparison, NSW vs. CPS | −$8,498 | [−9,648 ; −7,347] |
+| **A** · ATT on common support: regression · IPW · matching · AIPW | +$1,600 · +$1,604 · +$1,555 · +$1,388 | bootstrap, 200 replicates |
+| **A** · Placebo on 1975 earnings (should be zero), IPW | −$1,437 | [−2,480 ; −504] |
+| **B** · "Women" e-mail, average effect on site visits | **+4.5 pts** | [3.9 ; 5.2] |
+| **B** · Qini coefficient: S-learner · business rule · X · T · DR | 51.2 · 50.0 · 47.4 · 41.3 · 40.2 | test set (12,808 customers) |
+| **B** · Business-rule targeting vs. sending to everyone, per 100k customers | **+$549** | [145 ; 965] |
 
-| | Rôle | Fonctions à coder | Questions | Notebook |
+**Takeaways.** Without randomization, selection bias (≈ −$10,300) flips the sign of the effect; once corrected, observational estimators land close to the experimental benchmark, but the failed placebo test is a reminder that ignorability remains an assumption. On the marketing side, a one-line business rule targets almost as well as the best meta-learner — and any targeted policy beats sending the e-mail to everyone.
+
+## 👥 Team
+
+<img src="docs/assets/equipe.svg" alt="Roles of the 5 members and their dependencies" width="100%"/>
+
+| | Role | Functions | Questions | Notebook |
 |:-:|---|---|:-:|:-:|
-| 🔵 **1** | Référence expérimentale et piège observationnel | `difference_moyennes` · `smd` | Q1 · Q2 | `A1` |
-| 🟣 **2** | DAG, score de propension, recouvrement | `score_propension` · `restreindre_support` | Q3 · Q4 | `A2` |
-| 🔴 **3** | Estimateurs de l'ATT, bootstrap, placebo | `att_regression` · `att_ipw` · `att_appariement` · `att_aipw` · `bootstrap` | Q5 · Q6 | `A3` |
-| 🟠 **4** | A/B test et méta-apprenants | `test_srm` · `cuped` · `s_learner` · `t_learner` · `x_learner` · `dr_learner` | Q7 · Q8 | `B1` |
-| 🟢 **5** | Qini, décision et synthèse | `courbe_qini` · `coefficient_qini` · `uplift_par_decile` · `valeur_politique` | Q9 | `B2` |
+| 🔵 **1** | Experimental benchmark and the observational trap | `difference_moyennes` · `smd` | Q1 · Q2 | `A1` |
+| 🟣 **2** | DAG, propensity score, overlap | `score_propension` · `restreindre_support` | Q3 · Q4 | `A2` |
+| 🔴 **3** | ATT estimators, bootstrap, placebo | `att_regression` · `att_ipw` · `att_appariement` · `att_aipw` · `bootstrap` | Q5 · Q6 | `A3` |
+| 🟠 **4** | A/B test and meta-learners | `test_srm` · `cuped` · `s_learner` · `t_learner` · `x_learner` · `dr_learner` | Q7 · Q8 | `B1` |
+| 🟢 **5** | Qini, decision and synthesis | `courbe_qini` · `coefficient_qini` · `uplift_par_decile` · `valeur_politique` | Q9 | `B2` |
 
-La checklist détaillée de chacun, les dépendances et le planning sont dans **[TACHES.md](TACHES.md)**.
+Detailed checklists, dependencies and planning are in **[TACHES.md](TACHES.md)** (in French, like the code and notebooks).
 
-## 🚀 Démarrage rapide
+## 🚀 Quick start
 
 ```bash
 git clone https://github.com/mkh-dev/causal-ml-uplift-modeling.git
 cd causal-ml-uplift-modeling
 python -m venv .venv
-.venv\Scripts\activate            # macOS / Linux : source .venv/bin/activate
+.venv\Scripts\activate            # macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Les données se téléchargent toutes seules au premier appel, puis restent en cache dans `donnees/` (non versionné) :
+Datasets download automatically on first use, then stay cached in `donnees/` (not versioned):
 
 ```python
 import projet_causal as cp
 
-nsw, obs = cp.charger_lalonde()    # essai NSW + échantillon observationnel (NSW traités + CPS)
-hill = cp.charger_hillstrom()      # A/B test e-mail, 64 000 clients
+nsw, obs = cp.charger_lalonde()    # NSW trial + observational sample (NSW treated + CPS)
+hill = cp.charger_hillstrom()      # e-mail A/B test, 64,000 customers
 ```
 
 <details>
-<summary><b>Sources des données</b></summary>
+<summary><b>Data sources</b></summary>
 
-- **LaLonde / NSW + CPS** : paquet Python [`causaldata`](https://pypi.org/project/causaldata/) ; données d'origine sur la [page de R. Dehejia](https://users.nber.org/~rdehejia/data/.nswdata2.html).
-- **Hillstrom** : [`hillstorm_no_indices.csv.gz`](https://hillstorm1.s3.us-east-2.amazonaws.com/hillstorm_no_indices.csv.gz) ; présentation d'origine sur le [blog MineThatData](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html).
+- **LaLonde / NSW + CPS**: Python package [`causaldata`](https://pypi.org/project/causaldata/); original data on [R. Dehejia's page](https://users.nber.org/~rdehejia/data/.nswdata2.html).
+- **Hillstrom**: [`hillstorm_no_indices.csv.gz`](https://hillstorm1.s3.us-east-2.amazonaws.com/hillstorm_no_indices.csv.gz); original write-up on the [MineThatData blog](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html).
 
 </details>
 
-## 📁 Structure du dépôt
+## 📁 Repository layout
 
 ```
 causal-ml-uplift-modeling/
-├── projet_causal.py            # section 0 fournie, puis une section par membre (complète)
-├── test_projet.py              # 23 tests sur données simulées (effet vrai connu), tous réussis
+├── projet_causal.py            # all estimators (section 0 provided, one section per member)
+├── test_projet.py              # 23 tests on simulated data with a known true effect, all passing
 ├── notebooks/
-│   ├── A1_reference_et_piege.ipynb     # membre 1
-│   ├── A2_dag_et_propension.ipynb      # membre 2
-│   ├── A3_att_et_placebo.ipynb         # membre 3
-│   ├── B1_abtest_et_learners.ipynb     # membre 4
-│   ├── B2_qini_et_decision.ipynb       # membre 5
-│   └── projet_final.ipynb              # LIVRABLE : les 5 notebooks assemblés et exécutés
+│   ├── A1_reference_et_piege.ipynb     # member 1
+│   ├── A2_dag_et_propension.ipynb      # member 2
+│   ├── A3_att_et_placebo.ipynb         # member 3
+│   ├── B1_abtest_et_learners.ipynb     # member 4
+│   ├── B2_qini_et_decision.ipynb       # member 5
+│   └── projet_final.ipynb              # DELIVERABLE: the 5 notebooks merged and executed
 ├── outils/
-│   └── assembler_notebook.py   # fusionne les 5 notebooks en un notebook final
+│   └── assembler_notebook.py   # merges the 5 notebooks into the final one
 ├── rapport/
-│   ├── note_synthese.pdf       # LIVRABLE : note de synthèse d'une page
-│   ├── note_synthese.md        # même contenu, en Markdown
-│   ├── soutenance_3_diapos.pptx # LIVRABLE : oral de 5 min, 3 diapos, notes du présentateur
-│   └── plan_oral.md            # plan des 3 diapos
-├── docs/assets/                # visuels du README
-├── TACHES.md                   # répartition, checklists, planning
+│   ├── note_synthese.pdf       # DELIVERABLE: one-page executive summary
+│   ├── note_synthese.md        # same content, Markdown
+│   ├── soutenance_3_diapos.pptx # DELIVERABLE: 5-minute talk, 3 slides, speaker notes
+│   └── plan_oral.md            # talk outline
+├── app/                        # Streamlit app (live demo)
+├── docs/assets/                # README visuals
+├── TACHES.md                   # task split, checklists, planning
 └── requirements.txt
 ```
 
 ## ✅ Tests
 
-Chaque test simule des données dont l'effet causal est **connu** et vérifie que l'estimateur le retrouve. Une fonction est terminée quand ses tests passent.
+Each test simulates data with a **known** causal effect and checks that the estimator recovers it.
 
 ```bash
-python -m pytest -q test_projet.py                      # tous les tests
-python -m pytest -q test_projet.py -k "att or bootstrap" # ceux d'un membre
+python -m pytest -q test_projet.py                       # all tests
+python -m pytest -q test_projet.py -k "att or bootstrap"  # one member's tests
 ```
 
-| Membre | Mot-clé `-k` | Ce qui est vérifié |
+| Member | `-k` keyword | What is checked |
 |:-:|---|---|
-| 1 | `moyennes or smd` | IC de Welch de la bonne largeur, SMD exactes (pondérées ou non) |
-| 2 | `propension or support` | score corrélé au vrai score, support commun correct |
-| 3 | `att or bootstrap` | ATT retrouvé malgré un naïf biaisé, double robustesse de l'AIPW, IC qui couvre l'effet |
-| 4 | `srm or cuped or learner` | SRM détecté, réduction de variance de CUPED, uplift hétérogène retrouvé |
-| 5 | `qini or decile or politique` | courbe de Qini exacte, calibration par décile, valeur des politiques |
+| 1 | `moyennes or smd` | Welch CI of the right width, exact SMDs (weighted or not) |
+| 2 | `propension or support` | score correlated with the true score, correct common support |
+| 3 | `att or bootstrap` | ATT recovered despite a biased naive estimate, AIPW double robustness, CI covers the effect |
+| 4 | `srm or cuped or learner` | SRM detected, CUPED variance reduction, heterogeneous uplift recovered |
+| 5 | `qini or decile or politique` | exact Qini curve, decile calibration, policy values |
 
-## 🔀 Workflow git
+## 🔀 Git workflow
 
-<img src="docs/assets/workflow.svg" alt="Cycle de travail git : pull, coder, tester, commit, Pull Request, main" width="100%"/>
+<img src="docs/assets/workflow.svg" alt="Git workflow: pull, code, test, commit, Pull Request, main" width="100%"/>
 
 > [!IMPORTANT]
-> - **Une branche par membre** : `membre1-reference`, `membre2-propension`, `membre3-att`, `membre4-learners`, `membre5-qini`.
-> - Chacun ne modifie **que sa section** de `projet_causal.py` et son notebook. Pour toucher à la section 0, prévenir le groupe.
-> - Avant de committer un notebook : *Kernel → Restart & Clear Output*, pour éviter les conflits sur les sorties.
+> - **One branch per member**: `membre1-reference`, `membre2-propension`, `membre3-att`, `membre4-learners`, `membre5-qini`.
+> - Each member edits **only their own section** of `projet_causal.py` and their own notebook.
+> - Before committing a notebook: *Kernel → Restart & Clear Output*, to avoid merge conflicts on outputs.
 
-## 📦 Livrables
+## 📦 Deliverables
 
-| Livrable | Points |
+| Deliverable | Points |
 |---|:-:|
-| Réponses rédigées Q1 à Q9 (raisonnement causal, 3 à 6 lignes chacune) | **8** |
-| Code correct, tous les tests passent, notebook exécuté de bout en bout | **6** |
-| Note de synthèse d'une page (PDF) + oral de 5 min, 3 diapos maximum | **4** |
-| Graphiques lisibles et commentés | **2** |
+| Written answers Q1–Q9 (causal reasoning, 3 to 6 lines each) | **8** |
+| Correct code, all tests passing, notebook executed end to end | **6** |
+| One-page summary (PDF) + 5-minute talk, 3 slides max | **4** |
+| Readable, commented charts | **2** |
 
-**État : projet terminé.** Les trois livrables demandés sont dans le dépôt :
+**Status: complete.** All three deliverables are in the repository:
 
-1. [`notebooks/projet_final.ipynb`](notebooks/projet_final.ipynb), exécuté de bout en bout (≈ 1 min), avec `projet_causal.py` complet (23 tests sur 23 réussis) ;
-2. [`rapport/note_synthese.pdf`](rapport/note_synthese.pdf), une page : questions, méthodes, chiffres clés avec IC, limites, deux recommandations ;
-3. [`rapport/soutenance_3_diapos.pptx`](rapport/soutenance_3_diapos.pptx), 3 diapositives avec le texte de l'oral dans les notes.
+1. [`notebooks/projet_final.ipynb`](notebooks/projet_final.ipynb), executed end to end (≈ 1 min), with a complete `projet_causal.py` (23/23 tests passing);
+2. [`rapport/note_synthese.pdf`](rapport/note_synthese.pdf), one page: questions, methods, key figures with CIs, limitations, two recommendations;
+3. [`rapport/soutenance_3_diapos.pptx`](rapport/soutenance_3_diapos.pptx), 3 slides with the full talk in the speaker notes.
 
-Pour régénérer le notebook final : `python outils/assembler_notebook.py`, puis `jupyter nbconvert --to notebook --execute --inplace notebooks/projet_final.ipynb` (ou « Restart & Run All »).
+To rebuild the final notebook: `python outils/assembler_notebook.py`, then `jupyter nbconvert --to notebook --execute --inplace notebooks/projet_final.ipynb` (or "Restart & Run All").
 
 > [!WARNING]
-> Bibliothèques autorisées : numpy, pandas, scikit-learn, statsmodels, scipy, matplotlib. **Aucune bibliothèque causale toute faite** (DoWhy, EconML, CausalML, CausalInference…).
+> Allowed libraries: numpy, pandas, scikit-learn, statsmodels, scipy, matplotlib. **No off-the-shelf causal library** (DoWhy, EconML, CausalML, CausalInference…).
 
-## 📚 Références
+## 📚 References
 
 - R. LaLonde, *Evaluating the econometric evaluations of training programs with experimental data*, American Economic Review, 1986.
-- R. Dehejia et S. Wahba, *Causal effects in nonexperimental studies*, JASA, 1999.
+- R. Dehejia and S. Wahba, *Causal effects in nonexperimental studies*, JASA, 1999.
 - S. Künzel et al., *Metalearners for estimating heterogeneous treatment effects using machine learning*, PNAS, 2019.
 - E. Kennedy, *Towards optimal doubly robust estimation of heterogeneous causal effects*, Electronic Journal of Statistics, 2023.
 - N. Radcliffe, *Using control groups to target on predicted lift*, Direct Marketing Analytics Journal, 2007.

@@ -17,18 +17,18 @@
   <rect width="1280" height="380" rx="18" fill="url(#glow)"/>
   <g font-family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif">
     <rect x="70" y="78" width="54" height="6" rx="3" fill="#6366F1"/>
-    <text x="70" y="122" fill="#A5B4FC" font-size="17" font-weight="600" letter-spacing="2.5">MACHINE LEARNING CAUSAL · PROJET 8 H</text>
-    <text x="68" y="200" fill="#FFFFFF" font-size="64" font-weight="700">Former, puis cibler.</text>
-    <text x="70" y="248" fill="#CBD5E1" font-size="24" font-weight="300">Du biais de sélection à l'uplift modeling</text>
+    <text x="70" y="122" fill="#A5B4FC" font-size="17" font-weight="600" letter-spacing="2.5">CAUSAL MACHINE LEARNING</text>
+    <text x="68" y="200" fill="#FFFFFF" font-size="64" font-weight="700">Train, then target.</text>
+    <text x="70" y="248" fill="#CBD5E1" font-size="24" font-weight="300">From selection bias to uplift modeling</text>
     <g font-size="15" font-weight="600">
       <rect x="70" y="282" width="150" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/>
-      <text x="145" y="304" fill="#E2E8F0" text-anchor="middle">Inférence causale</text>
+      <text x="145" y="304" fill="#E2E8F0" text-anchor="middle">Causal inference</text>
       <rect x="232" y="282" width="128" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/>
       <text x="296" y="304" fill="#E2E8F0" text-anchor="middle">AIPW · IPW</text>
       <rect x="372" y="282" width="168" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/>
-      <text x="456" y="304" fill="#E2E8F0" text-anchor="middle">Méta-apprenants</text>
+      <text x="456" y="304" fill="#E2E8F0" text-anchor="middle">Meta-learners</text>
       <rect x="552" y="282" width="140" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.15"/>
-      <text x="622" y="304" fill="#E2E8F0" text-anchor="middle">Courbe de Qini</text>
+      <text x="622" y="304" fill="#E2E8F0" text-anchor="middle">Qini curve</text>
     </g>
   </g>
   <!-- visuel : deux distributions décalées (traités vs témoins) puis flèche d'effet -->
@@ -40,8 +40,8 @@
     <text x="150" y="28" fill="#FFFFFF" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">τ(x)</text>
     <line x1="0" y1="221" x2="330" y2="221" stroke="#FFFFFF" stroke-opacity="0.3"/>
     <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#CBD5E1">
-      <circle cx="10" cy="250" r="6" fill="#2563EB"/><text x="22" y="255">sans traitement</text>
-      <circle cx="160" cy="250" r="6" fill="#059669"/><text x="172" y="255">avec traitement</text>
+      <circle cx="10" cy="250" r="6" fill="#2563EB"/><text x="22" y="255">untreated</text>
+      <circle cx="160" cy="250" r="6" fill="#059669"/><text x="172" y="255">treated</text>
     </g>
   </g>
   <g>
