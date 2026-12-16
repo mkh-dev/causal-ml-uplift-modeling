@@ -37,24 +37,38 @@ Deux jeux de données publics · deux décisions réelles · des estimateurs cod
 
 ## 🖥️ Application interactive
 
-**🌐 Démo en ligne : [causal-uplift.streamlit.app](https://causal-uplift.streamlit.app)**
+<p align="center">
+  <a href="https://causal-uplift.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Ouvrir l'application en ligne"/></a>
+</p>
+
+**🌐 Démo en ligne : [causal-uplift.streamlit.app](https://causal-uplift.streamlit.app)** (français / anglais, mode clair / sombre)
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app"><img src="docs/assets/app_accueil.jpg" alt="Page d'accueil : le biais de sélection en animation"/></a><br/><sub><b>Accueil</b> : le biais de sélection, en animation</sub></td>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app/partie_a"><img src="docs/assets/app_partie_a.jpg" alt="Partie A : effet réel, comparaison naïve et biais de sélection"/></a><br/><sub><b>Partie A</b> : effet réel, comparaison naïve, biais</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app/partie_b"><img src="docs/assets/app_partie_b.jpg" alt="Partie B : l'A/B test e-mail de Hillstrom"/></a><br/><sub><b>Partie B</b> : l'A/B test e-mail</sub></td>
+    <td width="50%"><a href="https://causal-uplift.streamlit.app/ciblage"><img src="docs/assets/app_ciblage.jpg" alt="Simulateur de ciblage : à qui envoyer l'e-mail"/></a><br/><sub><b>Ciblage</b> : simulateur de politique d'envoi</sub></td>
+  </tr>
+</table>
 
 Une application **Streamlit** présente tout le projet de façon visuelle et pédagogique : le piège du biais de sélection, l'A/B test, les courbes de Qini et un **simulateur de décision** où l'on règle la valeur d'une visite et le coût d'un e-mail pour voir la politique optimale changer en direct.
 
 | Page | Contenu |
 |---|---|
-| **Accueil** | Chiffres clés calculés en direct, les deux questions, la démarche |
+| **Présentation du projet** | Chiffres clés calculés en direct, les deux questions, la démarche |
 | **Partie A · Le piège du biais de sélection** | Deux populations comparées, décomposition naïf = effet + biais, graphe causal, forest plot des estimateurs, test placebo |
 | **Partie B · L'A/B test e-mail** | Effets moyens avec IC, hétérogénéité par profil client, uplift prédit par les 4 méta-apprenants |
-| **Ciblage et décision** | Courbes et coefficients de Qini, calibration par décile, simulateur de politique d'envoi |
-| **Méthodes expliquées** | ATE/ATT/CATE, ignorabilité, IPW, AIPW, méta-apprenants, Qini, avec les formules |
+| **Partie B · Qui doit recevoir l'e-mail ?** | Courbes et coefficients de Qini, calibration par décile, simulateur de politique d'envoi |
 
 ```bash
 pip install -r app/requirements-app.txt
 streamlit run app/app.py
 ```
 
-Sous Windows avec Anaconda : double-cliquer sur `lancer_app.bat`. L'application lit directement `projet_causal.py` : chaque section s'active d'elle-même dès que la fonction correspondante est codée.
+Sous Windows avec Anaconda : double-cliquer sur `lancer_app.bat`. L'application calcule tout en direct à partir de `projet_causal.py`.
 
 > [!NOTE]
 > L'application est un complément hors du projet noté (Streamlit et Plotly ne font pas partie des bibliothèques autorisées pour le rendu).
