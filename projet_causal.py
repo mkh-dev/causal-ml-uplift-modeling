@@ -179,8 +179,17 @@ def difference_moyennes(df: pd.DataFrame, y: str = "re78", t: str = "treat",
     """Différence des moyennes de `y` entre traités (t=1) et témoins (t=0),
     avec IC 95 % de Welch (variances inégales, ddl de Welch-Satterthwaite).
     Renvoie resultat(nom, effet, ic_bas, ic_haut)."""
-    # TODO (membre 1)
-    raise NotImplementedError
+    traites = df.loc[df[t] == 1, y].to_numpy(float)
+    temoins = df.loc[df[t] == 0, y].to_numpy(float)
+    effet = traites.mean() - temoins.mean()
+    # variance de chaque moyenne (Welch : on ne suppose pas des variances égales)
+    v1 = traites.var(ddof=1) / len(traites)
+    v0 = temoins.var(ddof=1) / len(temoins)
+    se = np.sqrt(v1 + v0)
+    # degrés de liberté de Welch-Satterthwaite
+    ddl = (v1 + v0) ** 2 / (v1 ** 2 / (len(traites) - 1) + v0 ** 2 / (len(temoins) - 1))
+    q = stats.t.ppf(0.975, ddl)
+    return resultat(nom, effet, effet - q * se, effet + q * se)
 
 
 def smd(df: pd.DataFrame, covariables: list[str], t: str = "treat",
@@ -190,8 +199,18 @@ def smd(df: pd.DataFrame, covariables: list[str], t: str = "treat",
     Les moyennes sont pondérées par `poids` s'il est fourni ; les variances du
     dénominateur restent celles de l'échantillon NON pondéré.
     Renvoie une pd.Series indexée par les covariables."""
-    # TODO (membre 1)
-    raise NotImplementedError
+    w = np.ones(len(df)) if poids is None else np.asarray(poids, float)
+    est_traite = df[t].to_numpy() == 1
+    est_temoin = ~est_traite
+    valeurs = {}
+    for c in covariables:
+        x = df[c].to_numpy(float)
+        moy1 = np.average(x[est_traite], weights=w[est_traite])
+        moy0 = np.average(x[est_temoin], weights=w[est_temoin])
+        # dénominateur : écart-type moyen des deux groupes, NON pondéré
+        ecart = np.sqrt((x[est_traite].var(ddof=1) + x[est_temoin].var(ddof=1)) / 2)
+        valeurs[c] = (moy1 - moy0) / ecart if ecart > 0 else 0.0
+    return pd.Series(valeurs)
 
 
 # =============================================================================
@@ -204,16 +223,29 @@ def score_propension(X: pd.DataFrame | np.ndarray, t: np.ndarray, modele: str = 
     modele = "logit" : régression logistique peu pénalisée (standardiser X) ;
     modele = "gbm"   : HistGradientBoostingClassifier.
     Renvoie un np.ndarray de probabilités, bornées dans [1e-4, 1 - 1e-4]."""
-    # TODO (membre 2)
-    raise NotImplementedError
+    X = np.asarray(X, float)
+    if modele == "logit":
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+        # C grand = pénalisation quasi nulle ; on standardise pour que le solveur converge
+        clf = make_pipeline(StandardScaler(), LogisticRegression(C=1e4, max_iter=5000))
+    elif modele == "gbm":
+        clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, random_state=0)
+    else:
+        raise ValueError(f"modèle inconnu : {modele}")
+    clf.fit(X, t)
+    return np.clip(clf.predict_proba(X)[:, 1], 1e-4, 1 - 1e-4)
 
 
 def restreindre_support(df: pd.DataFrame, ps: np.ndarray, t: str = "treat"):
     """Support commun pour l'ATT : garde TOUS les traités, et seulement les
     témoins dont le score est dans [min, max] des scores des traités.
     Renvoie (df_restreint réindexé, ps_restreint)."""
-    # TODO (membre 2)
-    raise NotImplementedError
+    ps = np.asarray(ps)
+    est_traite = df[t].to_numpy() == 1
+    bas, haut = ps[est_traite].min(), ps[est_traite].max()
+    garder = est_traite | ((ps >= bas) & (ps <= haut))
+    return df[garder].reset_index(drop=True), ps[garder]
 
 
 # =============================================================================
@@ -224,30 +256,46 @@ def restreindre_support(df: pd.DataFrame, ps: np.ndarray, t: str = "treat"):
 def att_regression(X, t, y) -> float:
     """g-computation : modèle de E[Y | X, T=0] appris sur les témoins,
     prédit sur les traités ; ATT = moyenne(Y_traités - prédiction)."""
-    # TODO (membre 3)
-    raise NotImplementedError
+    X, t, y = np.asarray(X, float), np.asarray(t), np.asarray(y, float)
+    # m0 apprend le revenu « sans programme » sur les témoins...
+    m0 = LinearRegression().fit(X[t == 0], y[t == 0])
+    # ...et prédit ce qu'auraient gagné les traités sans le programme
+    return float(np.mean(y[t == 1] - m0.predict(X[t == 1])))
 
 
 def att_ipw(t, y, ps) -> float:
     """IPW pour l'ATT : moyenne des traités - moyenne des témoins pondérée
     par e/(1-e) (poids normalisés)."""
-    # TODO (membre 3)
-    raise NotImplementedError
+    t, y, ps = np.asarray(t), np.asarray(y, float), np.asarray(ps)
+    # chaque témoin pèse e/(1-e) : il « représente » des traités qui lui ressemblent
+    w = ps[t == 0] / (1 - ps[t == 0])
+    moyenne_temoins = np.sum(w * y[t == 0]) / w.sum()
+    return float(y[t == 1].mean() - moyenne_temoins)
 
 
 def att_appariement(t, y, ps) -> float:
     """Appariement 1 plus proche voisin AVEC remise sur le logit du score :
     chaque traité est apparié au témoin de logit(e) le plus proche."""
-    # TODO (membre 3)
-    raise NotImplementedError
+    t, y, ps = np.asarray(t), np.asarray(y, float), np.asarray(ps)
+    logit = np.log(ps / (1 - ps))
+    l1, l0 = logit[t == 1], logit[t == 0]
+    # pour chaque traité, indice du témoin le plus proche (avec remise)
+    voisin = np.abs(l1[:, None] - l0[None, :]).argmin(axis=1)
+    return float(np.mean(y[t == 1] - y[t == 0][voisin]))
 
 
 def att_aipw(X, t, y, ps) -> float:
     """AIPW (doublement robuste) pour l'ATT :
     tau = 1/n1 * somme_i [ T_i (Y_i - m0(X_i)) - (1 - T_i) e/(1-e) (Y_i - m0(X_i)) ]
     où m0 = modèle de E[Y | X, T=0] appris sur les témoins."""
-    # TODO (membre 3)
-    raise NotImplementedError
+    X, t = np.asarray(X, float), np.asarray(t)
+    y, ps = np.asarray(y, float), np.asarray(ps)
+    # modèle de résultat sans traitement, appris sur les témoins, prédit pour tous
+    m0 = LinearRegression().fit(X[t == 0], y[t == 0]).predict(X)
+    residu = y - m0
+    # traités : écart au contrefactuel prédit ; témoins : correction pondérée du biais de m0
+    terme = t * residu - (1 - t) * ps / (1 - ps) * residu
+    return float(terme.sum() / t.sum())
 
 
 def bootstrap(df: pd.DataFrame, estimateur: str, n_boot: int = 200, seed: int = 0,
@@ -255,8 +303,19 @@ def bootstrap(df: pd.DataFrame, estimateur: str, n_boot: int = 200, seed: int = 
     """IC 95 % percentile : rééchantillonne les LIGNES de df avec remise
     (séparément chez traités et témoins), relance pipeline_att(df_b, estimateur,
     **kwargs) — qui ré-estime le score — et renvoie (percentile 2,5 ; 97,5)."""
-    # TODO (membre 3)
-    raise NotImplementedError
+    rng = np.random.default_rng(seed)
+    col_t = kwargs.get("t", "treat")
+    idx_traites = np.where(df[col_t].to_numpy() == 1)[0]
+    idx_temoins = np.where(df[col_t].to_numpy() == 0)[0]
+    estimations = []
+    for _ in range(n_boot):
+        # tirage avec remise, séparément dans chaque groupe (effectifs conservés)
+        idx = np.concatenate([rng.choice(idx_traites, len(idx_traites)),
+                              rng.choice(idx_temoins, len(idx_temoins))])
+        df_b = df.iloc[idx].reset_index(drop=True)
+        estimations.append(pipeline_att(df_b, estimateur, **kwargs))  # le score est ré-estimé
+    bas, haut = np.percentile(estimations, [2.5, 97.5])
+    return float(bas), float(haut)
 
 
 # =============================================================================
@@ -268,8 +327,10 @@ def test_srm(effectifs, proportions=None) -> float:
     """Test de Sample Ratio Mismatch : khi-deux d'adéquation entre les effectifs
     observés des bras et les proportions prévues (égales par défaut).
     Renvoie la p-value."""
-    # TODO (membre 4)
-    raise NotImplementedError
+    observes = np.asarray(effectifs, float)
+    p = np.ones(len(observes)) if proportions is None else np.asarray(proportions, float)
+    attendus = observes.sum() * p / p.sum()
+    return float(stats.chisquare(observes, attendus).pvalue)
 
 
 def cuped(y, x, t) -> dict:
@@ -278,29 +339,46 @@ def cuped(y, x, t) -> dict:
     IC 95 % de Welch. Renvoie
     {"effet", "ic_bas", "ic_haut", "reduction_variance"} où
     reduction_variance = 1 - var(y_cv) / var(y)."""
-    # TODO (membre 4)
-    raise NotImplementedError
+    y, x, t = np.asarray(y, float), np.asarray(x, float), np.asarray(t)
+    theta = np.cov(y, x)[0, 1] / x.var(ddof=1)
+    y_cv = y - theta * (x - x.mean())
+    d = difference_moyennes(pd.DataFrame({"y": y_cv, "t": t}), y="y", t="t")
+    return {"effet": d["effet"], "ic_bas": d["ic_bas"], "ic_haut": d["ic_haut"],
+            "reduction_variance": float(1 - y_cv.var() / y.var())}
 
 
 def s_learner(Xa, ta, ya, Xt) -> np.ndarray:
     """Un seul modèle mu(x, t) (t ajouté comme colonne) ; tau(x) = mu(x,1) - mu(x,0).
     Régresseur : _reg(). Renvoie l'uplift prédit sur Xt."""
-    # TODO (membre 4)
-    raise NotImplementedError
+    Xa, Xt = np.asarray(Xa, float), np.asarray(Xt, float)
+    mu = _reg().fit(np.column_stack([Xa, ta]), ya)      # le traitement est une colonne
+    avec = mu.predict(np.column_stack([Xt, np.ones(len(Xt))]))
+    sans = mu.predict(np.column_stack([Xt, np.zeros(len(Xt))]))
+    return avec - sans
 
 
 def t_learner(Xa, ta, ya, Xt) -> np.ndarray:
     """mu1 appris sur les traités, mu0 sur les témoins ; tau(x) = mu1(x) - mu0(x)."""
-    # TODO (membre 4)
-    raise NotImplementedError
+    Xa, Xt = np.asarray(Xa, float), np.asarray(Xt, float)
+    mu1 = _reg().fit(Xa[ta == 1], ya[ta == 1])          # modèle « avec e-mail »
+    mu0 = _reg().fit(Xa[ta == 0], ya[ta == 0])          # modèle « sans e-mail »
+    return mu1.predict(Xt) - mu0.predict(Xt)
 
 
 def x_learner(Xa, ta, ya, Xt) -> np.ndarray:
     """X-learner : D1 = Y - mu0(X) chez les traités, D0 = mu1(X) - Y chez les
     témoins, régressés sur X (tau1, tau0) ; tau = e*tau0 + (1-e)*tau1,
     e = proportion de traités (connue, randomisation)."""
-    # TODO (membre 4)
-    raise NotImplementedError
+    Xa, Xt = np.asarray(Xa, float), np.asarray(Xt, float)
+    e = ta.mean()
+    mu1 = _reg().fit(Xa[ta == 1], ya[ta == 1])
+    mu0 = _reg().fit(Xa[ta == 0], ya[ta == 0])
+    # effets individuels imputés
+    d1 = ya[ta == 1] - mu0.predict(Xa[ta == 1])         # traités : observé - contrefactuel
+    d0 = mu1.predict(Xa[ta == 0]) - ya[ta == 0]         # témoins : contrefactuel - observé
+    tau1 = _reg().fit(Xa[ta == 1], d1)
+    tau0 = _reg().fit(Xa[ta == 0], d0)
+    return e * tau0.predict(Xt) + (1 - e) * tau1.predict(Xt)
 
 
 def dr_learner(Xa, ta, ya, Xt, n_plis: int = 2, seed: int = 0) -> np.ndarray:
@@ -308,8 +386,18 @@ def dr_learner(Xa, ta, ya, Xt, n_plis: int = 2, seed: int = 0) -> np.ndarray:
         phi = mu1 - mu0 + (T - e) / (e (1 - e)) * (Y - mu_T)
     calculé HORS ÉCHANTILLON (validation croisée à n_plis plis : mu0, mu1
     appris sur les autres plis), puis phi régressé sur X. e = proportion de traités."""
-    # TODO (membre 4)
-    raise NotImplementedError
+    Xa, Xt = np.asarray(Xa, float), np.asarray(Xt, float)
+    e = ta.mean()
+    phi = np.zeros(len(ya))
+    for app, val in KFold(n_plis, shuffle=True, random_state=seed).split(Xa):
+        a1, a0 = app[ta[app] == 1], app[ta[app] == 0]
+        mu1 = _reg().fit(Xa[a1], ya[a1]).predict(Xa[val])
+        mu0 = _reg().fit(Xa[a0], ya[a0]).predict(Xa[val])
+        tv = ta[val]
+        mu_t = np.where(tv == 1, mu1, mu0)
+        # pseudo-résultat AIPW, calculé sur un pli que mu0 et mu1 n'ont pas vu
+        phi[val] = mu1 - mu0 + (tv - e) / (e * (1 - e)) * (ya[val] - mu_t)
+    return _reg().fit(Xa, phi).predict(Xt)
 
 
 # =============================================================================
